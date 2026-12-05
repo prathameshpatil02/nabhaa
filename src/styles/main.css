@@ -417,8 +417,9 @@ p {
 }
 
 .site-header__inner {
-  width: min(100% - (var(--pad-x) * 2), var(--max));
-  margin-inline: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0 clamp(1rem, 2.5vw, 1.75rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -429,6 +430,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
+  margin-left: 0;
 }
 
 .logo-mark {
