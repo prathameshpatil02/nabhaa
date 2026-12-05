@@ -21,25 +21,27 @@ export const projectsPage: PageModule = {
           </p>
         </section>
 
-        <section class="container">
-          <div class="projects-toolbar reveal" role="group" aria-label="Filter by typology">
-            ${typologies
-              .map(
-                (type, i) => `
-              <button
-                type="button"
-                class="chip ${i === 0 ? 'is-active' : ''}"
-                data-filter="${type}"
-              >${type}</button>
-            `,
-              )
-              .join('')}
-          </div>
+        <section class="projects-shell">
+          <div class="container">
+            <div class="projects-toolbar reveal" role="group" aria-label="Filter by typology">
+              ${typologies
+                .map(
+                  (type, i) => `
+                <button
+                  type="button"
+                  class="chip ${i === 0 ? 'is-active' : ''}"
+                  data-filter="${type}"
+                >${type}</button>
+              `,
+                )
+                .join('')}
+            </div>
 
-          <div class="projects-modes reveal" role="group" aria-label="View mode" style="margin:-1.5rem 0 2.5rem;display:flex;gap:1rem;">
-            <button type="button" class="chip is-active" data-mode="editorial">Editorial</button>
-            <button type="button" class="chip" data-mode="grid">Grid</button>
-            <button type="button" class="chip" data-mode="list">List</button>
+            <div class="projects-modes reveal" role="group" aria-label="View mode" style="margin:-1.5rem 0 2.5rem;display:flex;gap:1rem;">
+              <button type="button" class="chip is-active" data-mode="editorial">Editorial</button>
+              <button type="button" class="chip" data-mode="grid">Grid</button>
+              <button type="button" class="chip" data-mode="list">List</button>
+            </div>
           </div>
 
           <div class="projects-index" data-projects-index data-mode="editorial">

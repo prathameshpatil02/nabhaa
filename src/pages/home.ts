@@ -70,7 +70,7 @@ export const homePage: PageModule = {
           </div>
         </section>
 
-        <section class="section">
+        <section class="section home-works-section">
           <div class="container">
             ${sectionHeading({
               eyebrow: 'Selected work',
@@ -78,29 +78,29 @@ export const homePage: PageModule = {
               actionLabel: 'View all',
               actionHref: '/projects',
             })}
-            <div class="home-works">
-              ${selectedWorks
-                .map(
-                  (project) => `
-                <a
-                  class="work-item reveal"
-                  href="${withBase(`/projects/${project.slug}`)}"
-                  data-link
-                  data-cursor="VIEW"
-                >
-                  <div class="media work-item__media">
-                    <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
-                  </div>
-                  <div class="work-item__meta">
-                    <h3 class="work-item__title">${project.title}</h3>
-                    <span class="work-item__detail">${project.location}</span>
-                    <span class="work-item__detail">${project.year}</span>
-                  </div>
-                </a>
-              `,
-                )
-                .join('')}
-            </div>
+          </div>
+          <div class="home-works">
+            ${selectedWorks
+              .map(
+                (project) => `
+              <a
+                class="work-item reveal"
+                href="${withBase(`/projects/${project.slug}`)}"
+                data-link
+                data-cursor="VIEW"
+              >
+                <div class="media work-item__media">
+                  <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
+                </div>
+                <div class="work-item__meta">
+                  <h3 class="work-item__title">${project.title}</h3>
+                  <span class="work-item__detail">${project.location}</span>
+                  <span class="work-item__detail">${project.year}</span>
+                </div>
+              </a>
+            `,
+              )
+              .join('')}
           </div>
         </section>
 
@@ -127,8 +127,8 @@ export const homePage: PageModule = {
           </div>
         </section>
 
-        <section class="section">
-          <div class="container home-feature reveal">
+        <section class="section home-feature-section">
+          <div class="home-feature reveal">
             <div class="media home-feature__media">
               <img
                 src="${featureProject.cover.src}"

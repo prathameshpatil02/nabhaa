@@ -64,7 +64,7 @@ export function projectDetailPage(slug: string): PageModule {
     render() {
       return `
         <main id="main" class="page">
-          <section class="container project-open">
+          <section class="project-open project-open--bleed">
             <div class="project-open__media reveal">
               <img src="${project.cover.src}" alt="${project.cover.alt}" fetchpriority="high" decoding="async" />
             </div>
