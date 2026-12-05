@@ -1,9 +1,9 @@
-import { getProjectBySlug, getRelatedProjects } from '../data/projects'
+import { getProjectBySlug, getRelatedProjects, projects } from '../data/projects'
 import { site } from '../data/site'
 import { renderFooter } from '../components/shared'
 import { initReveals } from '../animations/reveals'
-import { initHorizontalRail } from '../components/HorizontalRail'
 import { initLightbox } from '../components/Lightbox'
+import { setHeaderInverse } from '../components/Header'
 import type { PageModule } from '../router'
 import { withBase } from '../utils/base'
 
@@ -29,6 +29,12 @@ function swatchFor(material: string): string {
   return materialColors[key || ''] || '#B7A993'
 }
 
+function nextProject(slug: string) {
+  const index = projects.findIndex((p) => p.slug === slug)
+  if (index < 0) return projects[0]
+  return projects[(index + 1) % projects.length]
+}
+
 export function projectDetailPage(slug: string): PageModule {
   const project = getProjectBySlug(slug)
 
@@ -49,15 +55,17 @@ export function projectDetailPage(slug: string): PageModule {
   }
 
   const related = getRelatedProjects(project.slug)
-  const gallery = [project.cover, ...project.gallery]
+  const gallery = [...project.gallery]
+  const next = nextProject(project.slug)
 
   return {
     title: `${project.title} — ${site.name}`,
     description: project.statement,
     image: project.cover.src,
+    inverseHeader: true,
     render() {
       return `
-        <main id="main" class="page">
+        <main id="main" class="page" style="padding-top:0">
           <section class="project-detail-hero-bleed">
             <div class="media project-detail-hero-bleed__media">
               <img src="${project.cover.src}" alt="${project.cover.alt}" fetchpriority="high" decoding="async" />
@@ -90,48 +98,34 @@ export function projectDetailPage(slug: string): PageModule {
           </section>
 
           <section class="section section-tight">
-            <div class="container">
-              <div class="section-heading reveal">
-                <p class="eyebrow">Gallery</p>
-                <h2 class="display display-sm">Spatial sequence</h2>
-              </div>
-              <p class="rail-hint reveal">Drag sideways · click to expand</p>
-            </div>
-            <div class="h-rail" data-rail>
-              <div class="h-rail__scroll" data-rail-scroll data-cursor="DRAG">
-                ${gallery
-                  .map(
-                    (image, i) => `
-                  <button
-                    type="button"
-                    class="h-rail__card h-rail__card--button"
-                    data-lightbox="${image.src}"
-                    data-lightbox-alt="${image.alt}"
-                    data-cursor="EXPLORE"
-                  >
-                    <div class="h-rail__media">
-                      <img src="${image.src}" alt="${image.alt}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" />
-                    </div>
-                    <div class="h-rail__meta">
-                      <span>${String(i + 1).padStart(2, '0')}</span>
-                      <strong>${image.alt}</strong>
-                    </div>
-                  </button>
-                `,
-                  )
-                  .join('')}
-              </div>
+            <div class="container project-gallery">
+              ${gallery
+                .map(
+                  (image, i) => `
+                <button
+                  type="button"
+                  class="media clip-reveal"
+                  data-lightbox="${image.src}"
+                  data-lightbox-alt="${image.alt}"
+                  data-cursor="EXPLORE"
+                  aria-label="Open image ${i + 1}"
+                >
+                  <img src="${image.src}" alt="${image.alt}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
+                </button>
+              `,
+                )
+                .join('')}
             </div>
           </section>
 
           <section class="section">
             <div class="container project-deep">
               <div class="reveal">
-                <p class="eyebrow" style="margin-bottom:1rem">Design Philosophy</p>
+                <p class="eyebrow" style="margin-bottom:1rem">Narrative</p>
                 <p class="lede" style="max-width:40rem">${project.philosophy}</p>
               </div>
               <div class="reveal">
-                <p class="eyebrow" style="margin-bottom:1rem">Spatial Sequence</p>
+                <p class="eyebrow" style="margin-bottom:1rem">Spatial sequence</p>
                 <ol class="sequence-list">
                   ${project.sequence
                     .map(
@@ -150,7 +144,7 @@ export function projectDetailPage(slug: string): PageModule {
 
           <section class="section section-tight">
             <div class="container">
-              <p class="eyebrow reveal" style="margin-bottom:1.25rem">Material Palette</p>
+              <p class="eyebrow reveal" style="margin-bottom:1.25rem">Materials</p>
               <ul class="material-swatches reveal">
                 ${project.materials
                   .map(
@@ -163,42 +157,6 @@ export function projectDetailPage(slug: string): PageModule {
                   )
                   .join('')}
               </ul>
-            </div>
-          </section>
-
-          <section class="section drawing-board">
-            <div class="container drawing-board__grid">
-              <div class="reveal">
-                <p class="eyebrow">Drawings</p>
-                <h2 class="display display-sm" style="margin:1rem 0 1.25rem">Plans · Sections · Elevations</h2>
-                <p class="lede">
-                  Drop construction drawings into <code>public/assets/images/projects/</code>
-                  and reference them from project data. Until then, this board holds the structure.
-                </p>
-              </div>
-              <div class="drawing-board__sheets reveal" aria-hidden="true">
-                <div class="drawing-sheet">
-                  <span>01 · Ground Floor</span>
-                  <div class="drawing-sheet__lines"></div>
-                </div>
-                <div class="drawing-sheet">
-                  <span>02 · Section AA</span>
-                  <div class="drawing-sheet__lines drawing-sheet__lines--section"></div>
-                </div>
-                <div class="drawing-sheet">
-                  <span>03 · South Elevation</span>
-                  <div class="drawing-sheet__lines drawing-sheet__lines--elev"></div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <div class="container reveal" style="display:grid;gap:1rem;max-width:40rem;">
-              <p class="eyebrow">Closing</p>
-              <p class="display display-sm">
-                A place measured by light, held by material, and remembered through daily use.
-              </p>
             </div>
           </section>
 
@@ -229,16 +187,35 @@ export function projectDetailPage(slug: string): PageModule {
             </div>
           </section>
 
+          <section class="container page-next reveal">
+            <div>
+              <p class="page-next__label">Next project</p>
+              <a href="${withBase(`/projects/${next.slug}`)}" data-link>
+                <h2 class="page-next__title">${next.title}</h2>
+              </a>
+            </div>
+            <a class="btn btn--maroon" href="${withBase('/projects')}" data-link>All projects</a>
+          </section>
+
           ${renderFooter()}
         </main>
       `
     },
     afterMount() {
+      setHeaderInverse(true)
       initReveals()
-      const railCleanup = initHorizontalRail(document.querySelector('[data-rail]') || document.body)
+      const hero = document.querySelector<HTMLElement>('.project-detail-hero-bleed')
+      const syncHeader = () => {
+        if (!hero) return
+        setHeaderInverse(hero.getBoundingClientRect().bottom > 120)
+      }
+      window.addEventListener('scroll', syncHeader, { passive: true })
+      syncHeader()
+
       const lightboxCleanup = initLightbox()
       return () => {
-        railCleanup()
+        window.removeEventListener('scroll', syncHeader)
+        setHeaderInverse(false)
         lightboxCleanup()
       }
     },

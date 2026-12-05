@@ -1,4 +1,5 @@
 import { studio } from '../data/studio'
+import { processSteps } from '../data/process'
 import { site } from '../data/site'
 import { renderFooter } from '../components/shared'
 import { initReveals } from '../animations/reveals'
@@ -14,7 +15,7 @@ export const studioPage: PageModule = {
       <main id="main" class="page">
         <section class="container studio-hero">
           <p class="eyebrow reveal">${site.name}</p>
-          <p class="eyebrow reveal" style="letter-spacing:0.22em">${site.descriptor}</p>
+          <p class="eyebrow reveal">${site.descriptor}</p>
           <h1 class="studio-opening reveal">${studio.opening}</h1>
           <p class="lede reveal">${studio.intro}</p>
         </section>
@@ -37,17 +38,27 @@ export const studioPage: PageModule = {
             .join('')}
         </section>
 
-        <section class="section process-section">
+        <section class="section">
           <div class="container">
             <div class="section-heading reveal">
               <p class="eyebrow">Method</p>
               <h2 class="display display-sm">From listening to inhabiting</h2>
             </div>
-            <p class="lede reveal" style="margin-bottom:2rem">
-              Every commission moves through a calm sequence — listen, compose, materialise, detail, inhabit —
-              so the finished place feels inevitable rather than imposed.
-            </p>
-            <a class="btn btn--maroon reveal" href="${withBase('/projects')}" data-link>See the work</a>
+            <ol class="process-list">
+              ${processSteps
+                .map(
+                  (step) => `
+                <li class="process-item reveal">
+                  <span class="process-item__id">${step.id}</span>
+                  <div>
+                    <h3 class="process-item__title">${step.title}</h3>
+                    <p class="process-item__text">${step.text}</p>
+                  </div>
+                </li>
+              `,
+                )
+                .join('')}
+            </ol>
           </div>
         </section>
 
@@ -55,7 +66,10 @@ export const studioPage: PageModule = {
           <div class="container cta-band__inner reveal">
             <p class="eyebrow">Contact</p>
             <h2 class="display display-md">A studio for meaningful spaces.</h2>
-            <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Work with NABHAA</a>
+            <div style="display:flex;flex-wrap:wrap;gap:1.25rem 2rem">
+              <a class="btn btn--maroon" href="${withBase('/projects')}" data-link>See the work</a>
+              <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Work with NABHAA</a>
+            </div>
           </div>
         </section>
 

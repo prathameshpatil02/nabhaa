@@ -13,8 +13,7 @@ export const contactPage: PageModule = {
           <p class="eyebrow reveal">Contact</p>
           <h1 class="display display-lg reveal">Let's create a place worth remembering.</h1>
           <p class="lede reveal">
-            Share a few details about your project. The studio reviews enquiries carefully and responds
-            with intention — not automation.
+            Share a few details about your project. The studio reviews enquiries carefully and responds with intention.
           </p>
         </section>
 
@@ -76,8 +75,8 @@ export const contactPage: PageModule = {
                 <p class="eyebrow">Received</p>
                 <p class="display display-sm">Thank you. Your enquiry has been noted.</p>
                 <p class="lede">
-                  This demo form validates on the client and stores nothing yet.
-                  Connect your preferred endpoint in <code>src/pages/contact.ts</code> when ready.
+                  This form validates on the client. Connect your preferred endpoint in
+                  <code>src/pages/contact.ts</code> when ready.
                 </p>
               </div>
             </form>
@@ -101,9 +100,8 @@ export const contactPage: PageModule = {
               </div>
               <div>
                 <p class="eyebrow">Social</p>
-                <p>
+                <p class="contact-aside__social">
                   <a href="${site.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
-                  &nbsp;·&nbsp;
                   <a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </p>
               </div>
@@ -168,7 +166,6 @@ export const contactPage: PageModule = {
 
       if (!valid) return
 
-      // Future integration point: POST to form endpoint / email service.
       success.classList.add('is-visible')
       form.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {
         ;(el as HTMLInputElement).disabled = true

@@ -17,8 +17,7 @@ export const projectsPage: PageModule = {
           <p class="eyebrow reveal">Index</p>
           <h1 class="display display-lg reveal">Projects</h1>
           <p class="lede reveal">
-            Explore the work as a drawing set, a list, or an editorial field —
-            three ways of reading the same body of architecture.
+            A curated body of architecture and interiors — residences, workplaces and spatial environments shaped by light, material and place.
           </p>
         </section>
 
@@ -73,6 +72,15 @@ export const projectsPage: PageModule = {
             )
             .join('')}
         </section>
+
+        <section class="cta-band">
+          <div class="container cta-band__inner reveal">
+            <p class="eyebrow">Enquiry</p>
+            <h2 class="display display-md">Have a site or brief in mind?</h2>
+            <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Start a conversation</a>
+          </div>
+        </section>
+
         ${renderFooter()}
       </main>
     `

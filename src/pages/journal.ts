@@ -15,8 +15,7 @@ export const journalPage: PageModule = {
           <p class="eyebrow reveal">Writing</p>
           <h1 class="display display-lg reveal">Journal</h1>
           <p class="lede reveal">
-            Short essays and reflections from the studio — on light, courtyards, material memory,
-            climate and the making of atmosphere.
+            Short essays from the studio — on light, courtyards, material memory, climate and the making of atmosphere.
           </p>
         </section>
 
@@ -24,10 +23,15 @@ export const journalPage: PageModule = {
           <div class="container journal-grid">
             ${journalArticles
               .map(
-                (article) => `
-              <a class="journal-card reveal" href="${withBase(`/journal/${article.slug}`)}" data-link data-cursor="READ">
+                (article, index) => `
+              <a
+                class="journal-card reveal${index === 0 ? ' journal-card--feature' : ''}"
+                href="${withBase(`/journal/${article.slug}`)}"
+                data-link
+                data-cursor="READ"
+              >
                 <div class="media">
-                  <img src="${article.cover}" alt="${article.coverAlt}" loading="lazy" decoding="async" />
+                  <img src="${article.cover}" alt="${article.coverAlt}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" />
                 </div>
                 <div class="journal-card__meta">
                   <span>${article.category}</span>
@@ -78,19 +82,19 @@ export function journalDetailPage(slug: string): PageModule {
     render() {
       return `
         <main id="main" class="page">
-          <article class="container" style="padding-bottom: var(--pad-y);">
+          <article class="container article-layout">
             <div class="article-hero">
-              <p class="eyebrow reveal">${article.category} · ${article.date}</p>
+              <p class="eyebrow reveal">${article.category} · ${article.date} · ${article.readTime}</p>
               <h1 class="display display-lg reveal">${article.title}</h1>
               <p class="lede reveal">${article.subtitle}</p>
-              <div class="media clip-reveal" style="aspect-ratio: 16/9; margin-top: 1rem;">
+              <div class="media clip-reveal article-hero__media">
                 <img src="${article.cover}" alt="${article.coverAlt}" fetchpriority="high" decoding="async" />
               </div>
             </div>
             <div class="article-body reveal">
               ${article.body.map((paragraph) => `<p>${paragraph}</p>`).join('')}
             </div>
-            <div style="margin-top: 3rem;" class="reveal">
+            <div class="article-footer reveal">
               <a class="btn btn--maroon" href="${withBase('/journal')}" data-link>All journal entries</a>
             </div>
           </article>

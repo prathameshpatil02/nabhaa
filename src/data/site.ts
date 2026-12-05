@@ -54,9 +54,9 @@ export const site = {
     alt: 'NABHAA — stylized architectural butterfly mark',
   },
   typography: {
-    display: 'Noto Serif',
+    display: 'Cormorant Garamond',
     sans: 'Manrope',
-    note: 'Exploration candidates included FreeSerif, DejaVu Serif, Liberation Serif, DejaVu Sans.',
+    note: 'Editorial serif for headlines; Manrope for navigation and body.',
   },
   seo: {
     title: 'NABHAA — Architecture · Interiors · Spatial Design',

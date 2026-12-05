@@ -1,161 +1,117 @@
 import { site } from '../data/site'
-import { getFeaturedProjects, projects } from '../data/projects'
-import { processSteps } from '../data/process'
+import { getFeaturedProjects } from '../data/projects'
+import { services } from '../data/services'
 import { journalArticles } from '../data/journal'
-import { renderFooter, sectionHeading } from '../components/shared'
+import { processSteps } from '../data/process'
+import { renderFooter, renderProjectBlock, sectionHeading } from '../components/shared'
 import { setHeaderInverse } from '../components/Header'
-import { initHorizontalRail } from '../components/HorizontalRail'
-import { initParallax, initReveals } from '../animations/reveals'
-import { gsap, ScrollTrigger } from '../utils/motion'
-import { prefersReducedMotion } from '../utils/dom'
-import { splitLinesHtml } from '../utils/split'
+import { initReveals } from '../animations/reveals'
 import type { PageModule } from '../router'
 import { withBase } from '../utils/base'
+
+const featured = getFeaturedProjects().slice(0, 4)
+const servicePreview = services.slice(0, 4)
+const journalPreview = journalArticles.slice(0, 3)
+const heroImage = featured[0]?.cover
 
 export const homePage: PageModule = {
   title: site.seo.title,
   description: site.seo.description,
   inverseHeader: true,
+  image: heroImage?.src,
   render() {
-    const featured = getFeaturedProjects()
-    const railProjects = projects.slice(0, 6)
-    const articles = journalArticles.slice(0, 3)
-    const marquee = [...site.themes, ...site.themes].join(' · ')
-
     return `
-      <main id="main" class="page" style="padding-top:0">
-        <section class="home-hero home-hero--ingenio" data-home-hero>
-          <div class="home-hero__media">
+      <main id="main" class="page home-page" style="padding-top:0">
+        <section class="home-hero" aria-label="Introduction">
+          <div class="home-hero__media" aria-hidden="true">
             <img
-              data-parallax="8"
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=80"
-              alt="Architectural courtyard bathed in warm morning light"
+              src="${heroImage?.src ?? ''}"
+              alt=""
               fetchpriority="high"
               decoding="async"
             />
           </div>
-          <div class="home-hero__veil home-hero__veil--cinematic"></div>
-          <div class="home-hero__gridlines" aria-hidden="true"></div>
-          <div class="home-hero__stage">
-            <img
-              class="home-hero__mark"
-              src="${site.logo.white}"
-              alt=""
-              width="88"
-              height="88"
-              decoding="async"
-              data-hero-mark
-              class="home-hero__mark"
-            />
-            <h1 class="home-hero__tagline" data-hero-title aria-label="${site.tagline}">
-              <span class="home-hero__lead">${site.heroLead}</span>
-              <span class="home-hero__emphasis">${site.heroEmphasis}</span>
+          <div class="home-hero__veil"></div>
+          <div class="home-hero__content">
+            <div class="home-hero__identity">
+              <img
+                class="home-hero__butterfly"
+                src="${site.logo.white}"
+                alt=""
+                width="88"
+                height="88"
+                decoding="async"
+              />
+              <p class="home-hero__name">${site.name}</p>
+              <p class="eyebrow home-hero__descriptor">${site.descriptor}</p>
+            </div>
+            <h1 class="home-hero__title">
+              <span class="home-hero__line">${site.heroLead}</span>
+              <span class="home-hero__line">${site.heroEmphasis}</span>
             </h1>
-            <p class="home-hero__sub eyebrow">${site.descriptor}</p>
-          </div>
-          <div class="home-hero__scroll" aria-hidden="true">
-            <span class="home-hero__scroll-line"></span>
-            <span>Scroll</span>
-          </div>
-        </section>
-
-        <section class="home-manifesto" data-manifesto>
-          <div class="container home-manifesto__layout">
-            <p class="eyebrow reveal">Studio</p>
-            <h2 class="home-manifesto__text reveal" data-split-manifesto>
-              ${splitLinesHtml([
-                'We shape space through',
-                'light, material,',
-                'proportion and atmosphere.',
-              ])}
-            </h2>
-            <p class="lede reveal" style="margin-inline:auto;text-align:center">
-              ${site.manifesto}
+            <p class="lede home-hero__sub">${site.manifesto}</p>
+            <div class="home-hero__actions">
+              <a class="btn btn--ivory" href="${withBase('/projects')}" data-link>View projects</a>
+              <a class="btn btn--ivory" href="${withBase('/contact')}" data-link>Begin a conversation</a>
+            </div>
+            <p class="home-hero__scroll" aria-hidden="true">
+              <span>Scroll</span>
+              <span class="home-hero__scroll-line"></span>
             </p>
           </div>
         </section>
 
-        <section class="home-marquee" aria-label="Themes">
-          <div class="home-marquee__track">
-            <span>${marquee}</span>
-            <span>${marquee}</span>
-          </div>
-        </section>
-
-        <section class="section section-tight home-rail-section">
-          <div class="container">
-            ${sectionHeading({
-              eyebrow: 'Selected Work',
-              title: 'Projects in sequence',
-              actionLabel: 'View all',
-              actionHref: '/projects',
-            })}
-            <p class="rail-hint reveal">Drag or scroll sideways · <span data-cursor="DRAG">editorial rail</span></p>
-          </div>
-          <div class="h-rail" data-rail>
-            <div class="h-rail__scroll" data-rail-scroll data-cursor="DRAG">
-              ${railProjects
-                .map(
-                  (project) => `
-                <a class="h-rail__card" href="${withBase(`/projects/${project.slug}`)}" data-link data-cursor="VIEW">
-                  <div class="h-rail__media">
-                    <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
-                  </div>
-                  <div class="h-rail__meta">
-                    <span>${project.number}</span>
-                    <strong>${project.title}</strong>
-                    <span>${project.city} · ${project.year}</span>
-                  </div>
-                </a>
-              `,
-                )
-                .join('')}
+        <section class="section home-intro-section">
+          <div class="container home-intro">
+            <div class="home-intro__lines" aria-hidden="true">
+              <div class="construction-line reveal"></div>
+              <div class="construction-line reveal"></div>
+              <div class="construction-line reveal"></div>
+            </div>
+            <div class="reveal">
+              <p class="eyebrow" style="margin-bottom:1rem">Studio</p>
+              <h2 class="display display-md" style="margin-bottom:1.25rem">
+                An architecture and interiors practice shaped by light, material and place.
+              </h2>
+              <p class="lede">${site.manifesto}</p>
+              <a class="btn btn--maroon" href="${withBase('/studio')}" data-link style="margin-top:1.75rem">About the studio</a>
             </div>
           </div>
         </section>
 
-        <section class="section home-features">
+        <section class="section section-tight">
           <div class="container">
             ${sectionHeading({
-              eyebrow: 'Featured',
-              title: 'Spaces at full scale',
+              eyebrow: 'Selected work',
+              title: 'Projects',
+              actionLabel: 'All projects',
+              actionHref: '/projects',
             })}
-          </div>
-          <div class="home-features__list">
-            ${featured
-              .map(
-                (project, index) => `
-              <a
-                class="feature-panel reveal"
-                href="${withBase(`/projects/${project.slug}`)}"
-                data-link
-                data-cursor="VIEW"
-              >
-                <div class="feature-panel__media">
-                  <img
-                    src="${project.cover.src}"
-                    alt="${project.cover.alt}"
-                    loading="${index === 0 ? 'eager' : 'lazy'}"
-                    decoding="async"
-                  />
-                </div>
-                <div class="feature-panel__veil"></div>
-                <div class="feature-panel__copy">
-                  <span class="feature-panel__number">${project.number}</span>
-                  <h3 class="feature-panel__title">${project.title}</h3>
-                  <p class="feature-panel__meta">${project.typology} · ${project.city} · ${project.year}</p>
-                </div>
-              </a>
-            `,
-              )
-              .join('')}
+            <div class="home-projects">
+              ${featured.map((project) => renderProjectBlock(project)).join('')}
+            </div>
           </div>
         </section>
 
-        <section class="section process-section">
+        <section class="home-statement">
+          <div class="container">
+            <img
+              class="home-statement__mark reveal"
+              src="${site.logo.maroon}"
+              alt=""
+              width="72"
+              height="72"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="reveal">${site.statement}</p>
+          </div>
+        </section>
+
+        <section class="section home-philosophy">
           <div class="container">
             ${sectionHeading({
-              eyebrow: 'Method',
+              eyebrow: 'Approach',
               title: 'How a place comes into being',
             })}
             <ol class="process-list">
@@ -176,59 +132,40 @@ export const homePage: PageModule = {
           </div>
         </section>
 
-        <section class="home-bridge reveal" aria-hidden="true">
-          <div class="home-bridge__media">
-            <img
-              src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=2000&q=80"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
+        <section class="section section-tight home-services">
+          <div class="container">
+            ${sectionHeading({
+              eyebrow: 'Capabilities',
+              title: 'Services',
+              actionLabel: 'All services',
+              actionHref: '/services',
+            })}
+            <div class="home-services__grid">
+              ${servicePreview
+                .map(
+                  (service) => `
+                <a class="home-service reveal" href="${withBase('/services')}" data-link>
+                  <span class="home-service__id">${service.id.slice(0, 2).toUpperCase()}</span>
+                  <h3 class="home-service__title">${service.title}</h3>
+                  <p class="home-service__text">${service.short}</p>
+                </a>
+              `,
+                )
+                .join('')}
+            </div>
           </div>
-          <div class="home-bridge__veil"></div>
-          <p class="home-bridge__caption">Light · Material · Place</p>
-        </section>
-
-        <section class="home-stats section-tight">
-          <div class="container home-stats__grid">
-            ${site.stats
-              .map(
-                (stat) => `
-              <div class="home-stat reveal">
-                <p class="home-stat__value">${stat.value}</p>
-                <p class="home-stat__label">${stat.label}</p>
-              </div>
-            `,
-              )
-              .join('')}
-          </div>
-        </section>
-
-        <section class="home-statement">
-          <img
-            class="home-statement__mark reveal"
-            src="${site.logo.maroon}"
-            alt=""
-            width="120"
-            height="120"
-            loading="lazy"
-          />
-          <p class="reveal display display-sm" style="max-width:14ch;margin-inline:auto">
-            Space before spectacle. Atmosphere before ornament.
-          </p>
-          <a class="btn btn--maroon reveal" href="${withBase('/studio')}" data-link>Enter the studio</a>
         </section>
 
         <section class="section">
           <div class="container">
             ${sectionHeading({
-              eyebrow: 'Journal',
-              title: 'Notes on light, material and place',
-              actionLabel: 'All writing',
+              eyebrow: 'Writing',
+              title: 'Journal',
+              actionLabel: 'All entries',
               actionHref: '/journal',
             })}
             <div class="home-journal-grid">
-              ${articles
+              ${journalPreview
                 .map(
                   (article) => `
                 <a class="journal-card reveal" href="${withBase(`/journal/${article.slug}`)}" data-link data-cursor="READ">
@@ -250,8 +187,9 @@ export const homePage: PageModule = {
 
         <section class="cta-band">
           <div class="container cta-band__inner reveal">
-            <p class="eyebrow">Begin</p>
+            <p class="eyebrow">Contact</p>
             <h2 class="display display-md">Let's create a place worth remembering.</h2>
+            <p class="lede">Share a few details about your project. The studio responds with care.</p>
             <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Start a conversation</a>
           </div>
         </section>
@@ -263,60 +201,18 @@ export const homePage: PageModule = {
   afterMount() {
     setHeaderInverse(true)
     initReveals()
-    initParallax()
-    const railCleanup = initHorizontalRail(document.querySelector('[data-rail]') || document.body)
 
-    const hero = document.querySelector('[data-home-hero]')
-    const onScroll = () => {
+    const hero = document.querySelector<HTMLElement>('.home-hero')
+    const syncHeader = () => {
       if (!hero) return
       setHeaderInverse(hero.getBoundingClientRect().bottom > 120)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-
-    if (!prefersReducedMotion() && hero) {
-      const img = hero.querySelector('img[data-parallax]')
-      if (img) {
-        gsap.to(img, {
-          scale: 1.12,
-          yPercent: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: hero,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        })
-      }
-
-      gsap
-        .timeline({ defaults: { ease: 'power3.out' } })
-        .from('[data-hero-mark]', { y: 28, opacity: 0, duration: 1.05 })
-        .from(
-          '[data-hero-title] .home-hero__lead, [data-hero-title] .home-hero__emphasis',
-          { y: 40, opacity: 0, duration: 1, stagger: 0.12 },
-          '-=0.55',
-        )
-        .from('.home-hero__sub, .home-hero__scroll', { opacity: 0, duration: 0.6 }, '-=0.35')
-
-      gsap.utils.toArray<HTMLElement>('.split-line__inner').forEach((el) => {
-        gsap.from(el, {
-          yPercent: 110,
-          duration: 1.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-          },
-        })
-      })
-    }
+    window.addEventListener('scroll', syncHeader, { passive: true })
+    syncHeader()
 
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      railCleanup()
-      ScrollTrigger.getAll().forEach((t) => t.kill())
+      window.removeEventListener('scroll', syncHeader)
+      setHeaderInverse(false)
     }
   },
 }

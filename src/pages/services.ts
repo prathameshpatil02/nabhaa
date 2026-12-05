@@ -16,8 +16,7 @@ export const servicesPage: PageModule = {
           <p class="eyebrow reveal">Capabilities</p>
           <h1 class="display display-lg reveal">Services</h1>
           <p class="lede reveal">
-            Each engagement is led by a clear spatial idea — then developed through material,
-            detail and construction with calm precision.
+            Each engagement begins with a clear spatial idea — then develops through material, detail and construction with calm precision.
           </p>
         </section>
 
@@ -62,8 +61,8 @@ export const servicesPage: PageModule = {
           </div>
         </section>
 
-        <section class="section">
-          <div class="container reveal" style="display:grid;gap:1.25rem;max-width:40rem;">
+        <section class="cta-band">
+          <div class="container cta-band__inner reveal">
             <p class="eyebrow">Next</p>
             <h2 class="display display-sm">Tell us about the place you want to create.</h2>
             <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Begin a project</a>
