@@ -4,7 +4,7 @@ import { withBase } from '../utils/base'
 
 export function renderHeader(): string {
   return `
-    <header class="site-header site-header--minimal" data-header>
+    <header class="site-header" data-header>
       <div class="site-header__inner">
         ${renderLogo({ showWord: true })}
         <nav class="nav-desktop" aria-label="Primary">
@@ -16,7 +16,7 @@ export function renderHeader(): string {
             .join('')}
         </nav>
         <button
-          class="menu-toggle menu-toggle--always"
+          class="menu-toggle"
           type="button"
           aria-label="Open menu"
           aria-expanded="false"
@@ -29,7 +29,6 @@ export function renderHeader(): string {
       </div>
     </header>
     <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <div class="brand-pattern mobile-menu__pattern" aria-hidden="true"></div>
       <nav class="mobile-menu__nav" aria-label="Mobile">
         ${navLinks
           .map(
@@ -41,12 +40,12 @@ export function renderHeader(): string {
       <div class="mobile-menu__footer">
         <img
           class="mobile-menu__mark"
-          src="${site.logo.white}"
+          src="${site.logo.maroon}"
           alt=""
           width="72"
           height="72"
         />
-        <p class="eyebrow" style="color: rgba(239,233,222,0.7)">${site.descriptor}</p>
+        <p class="eyebrow">${site.descriptor}</p>
         <a href="mailto:${site.email}">${site.email}</a>
       </div>
     </div>
@@ -62,7 +61,7 @@ export function initHeader(): () => void {
   menu.hidden = false
 
   const onScroll = () => {
-    header.classList.toggle('is-solid', window.scrollY > 24)
+    header.classList.toggle('is-solid', window.scrollY > 12)
   }
 
   const closeMenu = () => {
@@ -109,8 +108,8 @@ export function setHeaderInverse(active: boolean): void {
   header?.classList.toggle('is-inverse', active)
   const mark = header?.querySelector<HTMLImageElement>('.logo-mark')
   if (mark) {
+    // Keep charcoal/color mark readable; only flip for rare full-bleed dark heroes
     mark.src = active ? site.logo.white : site.logo.primary
-    mark.classList.remove('logo-mark--on-dark')
   }
 }
 

@@ -31,19 +31,14 @@ export function renderLogo(options?: {
   `
 }
 
-export function renderBrandPattern(extraClass = ''): string {
-  return `<div class="brand-pattern ${extraClass}" aria-hidden="true"></div>`
-}
-
 export function renderFooter(): string {
   return `
     <footer class="site-footer">
-      ${renderBrandPattern('site-footer__pattern')}
       <div class="site-footer__inner">
         <div class="site-footer__brand">
           <img
             class="site-footer__butterfly"
-            src="${site.logo.white}"
+            src="${site.logo.maroon}"
             alt=""
             width="72"
             height="72"
@@ -51,10 +46,7 @@ export function renderFooter(): string {
             decoding="async"
           />
           <div class="site-footer__name">${site.name}</div>
-          <p class="eyebrow" style="color: rgba(239,233,222,0.72)">${site.descriptor}</p>
-          <p class="display-sm" style="font-family: var(--font-serif); max-width: 16ch;">
-            ${site.tagline}
-          </p>
+          <p class="site-footer__tagline">${site.tagline}</p>
         </div>
         <div class="site-footer__grid">
           <nav class="site-footer__links" aria-label="Footer">
@@ -99,68 +91,7 @@ export function sectionHeading(options: {
             : ''
         }
       </div>
-      <h2 class="display display-md">${options.title}</h2>
+      <h2 class="display display-sm">${options.title}</h2>
     </div>
-  `
-}
-
-export function renderProjectBlock(
-  project: {
-    slug: string
-    number: string
-    title: string
-    location: string
-    city: string
-    year: string
-    typology: string
-    area?: string
-    layout: string
-    cover: { src: string; alt: string }
-    secondary?: { src: string; alt: string }
-  },
-  options?: { forceLayout?: string },
-): string {
-  const layout = options?.forceLayout || project.layout
-  const isSplit = layout === 'split' && project.secondary
-
-  return `
-    <a
-      class="project-block reveal"
-      href="${withBase(`/projects/${project.slug}`)}"
-      data-link
-      data-cursor="VIEW"
-      data-layout="${layout}"
-    >
-      <div class="project-block__meta">
-        <span class="project-block__number">PROJECT ${project.number}</span>
-        <div class="project-block__details">
-          <span>${project.location}</span>
-          <span>${project.year}</span>
-        </div>
-      </div>
-      <h3 class="project-block__title">${project.title}</h3>
-      ${
-        isSplit
-          ? `
-        <div class="project-block__split">
-          <div class="media clip-reveal project-block__split-main">
-            <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
-          </div>
-          <div class="media clip-reveal project-block__split-side">
-            <img src="${project.secondary!.src}" alt="${project.secondary!.alt}" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      `
-          : `
-        <div class="media clip-reveal">
-          <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
-        </div>
-      `
-      }
-      <div class="project-block__details">
-        <span>${project.typology}</span>
-        ${project.area ? `<span>${project.area}</span>` : `<span>${project.city}</span>`}
-      </div>
-    </a>
   `
 }

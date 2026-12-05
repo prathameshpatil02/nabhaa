@@ -9,15 +9,15 @@ export const contactPage: PageModule = {
   render() {
     return `
       <main id="main" class="page">
-        <section class="container projects-hero">
+        <section class="container page-hero">
           <p class="eyebrow reveal">Contact</p>
-          <h1 class="display display-lg reveal">Let's create a place worth remembering.</h1>
+          <h1 class="reveal">Let's create a place worth remembering.</h1>
           <p class="lede reveal">
             Share a few details about your project. The studio reviews enquiries carefully and responds with intention.
           </p>
         </section>
 
-        <section class="section section-tight">
+        <section class="section-tight">
           <div class="container contact-layout">
             <form class="contact-form reveal" data-contact-form novalidate>
               <div class="form-row two">
@@ -84,7 +84,7 @@ export const contactPage: PageModule = {
             <aside class="contact-aside reveal">
               <div>
                 <p class="display display-sm">${site.name}</p>
-                <p class="eyebrow" style="margin-top:0.75rem">${site.descriptor}</p>
+                <p class="eyebrow" style="margin-top:0.65rem">${site.descriptor}</p>
               </div>
               <div>
                 <p class="eyebrow">Email</p>

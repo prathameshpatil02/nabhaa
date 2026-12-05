@@ -15,7 +15,6 @@ export const studioPage: PageModule = {
       <main id="main" class="page">
         <section class="container studio-hero">
           <p class="eyebrow reveal">${site.name}</p>
-          <p class="eyebrow reveal">${site.descriptor}</p>
           <h1 class="studio-opening reveal">${studio.opening}</h1>
           <p class="lede reveal">${studio.intro}</p>
         </section>
@@ -65,11 +64,8 @@ export const studioPage: PageModule = {
         <section class="cta-band">
           <div class="container cta-band__inner reveal">
             <p class="eyebrow">Contact</p>
-            <h2 class="display display-md">A studio for meaningful spaces.</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:1.25rem 2rem">
-              <a class="btn btn--maroon" href="${withBase('/projects')}" data-link>See the work</a>
-              <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Work with NABHAA</a>
-            </div>
+            <h2 class="display display-sm">A studio for meaningful spaces.</h2>
+            <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Work with NABHAA</a>
           </div>
         </section>
 

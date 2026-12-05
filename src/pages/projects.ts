@@ -13,16 +13,16 @@ export const projectsPage: PageModule = {
   render() {
     return `
       <main id="main" class="page">
-        <section class="container projects-hero">
-          <p class="eyebrow reveal">Index</p>
-          <h1 class="display display-lg reveal">Projects</h1>
+        <section class="container page-hero">
+          <p class="eyebrow reveal">Projects</p>
+          <h1 class="reveal">Selected work</h1>
           <p class="lede reveal">
-            A curated body of architecture and interiors — residences, workplaces and spatial environments shaped by light, material and place.
+            Residences, workplaces and spatial environments shaped by light, material and place.
           </p>
         </section>
 
-        <section class="container projects-toolbar reveal">
-          <div class="projects-filters" role="group" aria-label="Filter by typology">
+        <section class="container">
+          <div class="projects-toolbar reveal" role="group" aria-label="Filter by typology">
             ${typologies
               .map(
                 (type, i) => `
@@ -35,48 +35,46 @@ export const projectsPage: PageModule = {
               )
               .join('')}
           </div>
-          <div class="projects-modes" role="group" aria-label="View mode">
+
+          <div class="projects-modes reveal" role="group" aria-label="View mode" style="margin:-1.5rem 0 2.5rem;display:flex;gap:1rem;">
             <button type="button" class="chip is-active" data-mode="editorial">Editorial</button>
             <button type="button" class="chip" data-mode="grid">Grid</button>
             <button type="button" class="chip" data-mode="list">List</button>
           </div>
-        </section>
 
-        <section class="container projects-index" data-projects-index data-mode="editorial">
-          ${projects
-            .map(
-              (project) => `
-            <a
-              class="project-entry"
-              href="${withBase(`/projects/${project.slug}`)}"
-              data-link
-              data-cursor="VIEW"
-              data-typology="${project.typology}"
-              data-layout="${project.layout}"
-            >
-              <div class="project-entry__media">
-                <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
-              </div>
-              <div class="project-entry__copy">
-                <span class="project-entry__number">${project.number}</span>
-                <h2 class="project-entry__title">${project.title}</h2>
-                <p class="project-entry__meta">
-                  <span>${project.typology}</span>
-                  <span>${project.location}</span>
-                  <span>${project.year}</span>
-                </p>
-                <p class="project-entry__excerpt">${project.statement}</p>
-              </div>
-            </a>
-          `,
-            )
-            .join('')}
+          <div class="projects-index" data-projects-index data-mode="editorial">
+            ${projects
+              .map(
+                (project) => `
+              <a
+                class="project-entry"
+                href="${withBase(`/projects/${project.slug}`)}"
+                data-link
+                data-cursor="VIEW"
+                data-typology="${project.typology}"
+              >
+                <div class="project-entry__media">
+                  <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
+                </div>
+                <div class="project-entry__copy">
+                  <h2 class="project-entry__title">${project.title}</h2>
+                  <p class="project-entry__meta">
+                    <span>${project.typology}</span>
+                    <span>${project.location}</span>
+                    <span>${project.year}</span>
+                  </p>
+                </div>
+              </a>
+            `,
+              )
+              .join('')}
+          </div>
         </section>
 
         <section class="cta-band">
           <div class="container cta-band__inner reveal">
             <p class="eyebrow">Enquiry</p>
-            <h2 class="display display-md">Have a site or brief in mind?</h2>
+            <h2 class="display display-sm">Have a site or brief in mind?</h2>
             <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Start a conversation</a>
           </div>
         </section>

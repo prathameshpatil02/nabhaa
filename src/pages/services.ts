@@ -12,15 +12,15 @@ export const servicesPage: PageModule = {
   render() {
     return `
       <main id="main" class="page">
-        <section class="container projects-hero">
-          <p class="eyebrow reveal">Capabilities</p>
-          <h1 class="display display-lg reveal">Services</h1>
+        <section class="container page-hero">
+          <p class="eyebrow reveal">Services</p>
+          <h1 class="reveal">How we work</h1>
           <p class="lede reveal">
-            Each engagement begins with a clear spatial idea — then develops through material, detail and construction with calm precision.
+            Each engagement begins with a clear spatial idea — then develops through material, detail and construction.
           </p>
         </section>
 
-        <section class="section section-tight">
+        <section class="section-tight">
           <div class="container services-layout">
             <div class="services-media reveal" data-services-media aria-hidden="true">
               ${services

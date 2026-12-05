@@ -11,15 +11,15 @@ export const journalPage: PageModule = {
   render() {
     return `
       <main id="main" class="page">
-        <section class="container projects-hero">
-          <p class="eyebrow reveal">Writing</p>
-          <h1 class="display display-lg reveal">Journal</h1>
+        <section class="container page-hero">
+          <p class="eyebrow reveal">Journal</p>
+          <h1 class="reveal">From the studio</h1>
           <p class="lede reveal">
-            Short essays from the studio — on light, courtyards, material memory, climate and the making of atmosphere.
+            Short essays on light, courtyards, material memory, climate and atmosphere.
           </p>
         </section>
 
-        <section class="section section-tight">
+        <section class="section-tight">
           <div class="container journal-grid">
             ${journalArticles
               .map(
@@ -33,13 +33,15 @@ export const journalPage: PageModule = {
                 <div class="media">
                   <img src="${article.cover}" alt="${article.coverAlt}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" />
                 </div>
-                <div class="journal-card__meta">
-                  <span>${article.category}</span>
-                  <span>${article.date}</span>
-                  <span>${article.readTime}</span>
+                <div>
+                  <div class="journal-card__meta">
+                    <span>${article.category}</span>
+                    <span>${article.date}</span>
+                    <span>${article.readTime}</span>
+                  </div>
+                  <h2 class="journal-card__title">${article.title}</h2>
+                  <p class="lede" style="font-size:0.95rem;margin-top:0.65rem">${article.excerpt}</p>
                 </div>
-                <h2 class="journal-card__title">${article.title}</h2>
-                <p class="lede" style="font-size:0.95rem">${article.excerpt}</p>
               </a>
             `,
               )
@@ -84,7 +86,7 @@ export function journalDetailPage(slug: string): PageModule {
         <main id="main" class="page">
           <article class="container article-layout">
             <div class="article-hero">
-              <p class="eyebrow reveal">${article.category} · ${article.date} · ${article.readTime}</p>
+              <p class="eyebrow reveal">${article.category} · ${article.date}</p>
               <h1 class="display display-lg reveal">${article.title}</h1>
               <p class="lede reveal">${article.subtitle}</p>
               <div class="media clip-reveal article-hero__media">

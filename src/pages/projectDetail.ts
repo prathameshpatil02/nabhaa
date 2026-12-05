@@ -3,7 +3,6 @@ import { site } from '../data/site'
 import { renderFooter } from '../components/shared'
 import { initReveals } from '../animations/reveals'
 import { initLightbox } from '../components/Lightbox'
-import { setHeaderInverse } from '../components/Header'
 import type { PageModule } from '../router'
 import { withBase } from '../utils/base'
 
@@ -62,25 +61,21 @@ export function projectDetailPage(slug: string): PageModule {
     title: `${project.title} — ${site.name}`,
     description: project.statement,
     image: project.cover.src,
-    inverseHeader: true,
     render() {
       return `
-        <main id="main" class="page" style="padding-top:0">
-          <section class="project-detail-hero-bleed">
-            <div class="media project-detail-hero-bleed__media">
+        <main id="main" class="page">
+          <section class="container project-open">
+            <div class="project-open__media reveal">
               <img src="${project.cover.src}" alt="${project.cover.alt}" fetchpriority="high" decoding="async" />
             </div>
-            <div class="project-detail-hero-bleed__veil"></div>
-            <div class="container project-detail-hero-bleed__copy">
-              <p class="eyebrow">Project ${project.number}</p>
+            <div class="project-open__intro reveal">
+              <p class="eyebrow">${project.typology}</p>
               <h1 class="display display-lg">${project.title}</h1>
-              <p class="project-detail-hero-bleed__meta">
-                ${project.location} · ${project.year} · ${project.typology}
-              </p>
+              <p class="lede">${project.location} · ${project.year}</p>
             </div>
           </section>
 
-          <section class="section section-tight">
+          <section class="section-tight">
             <div class="container project-facts reveal">
               <div class="meta-item"><span>Location</span><strong>${project.location}</strong></div>
               <div class="meta-item"><span>Year</span><strong>${project.year}</strong></div>
@@ -91,13 +86,13 @@ export function projectDetailPage(slug: string): PageModule {
             </div>
           </section>
 
-          <section class="section section-tight">
+          <section class="section-tight">
             <div class="container">
               <p class="project-statement reveal">${project.statement}</p>
             </div>
           </section>
 
-          <section class="section section-tight">
+          <section class="section">
             <div class="container project-gallery">
               ${gallery
                 .map(
@@ -121,11 +116,11 @@ export function projectDetailPage(slug: string): PageModule {
           <section class="section">
             <div class="container project-deep">
               <div class="reveal">
-                <p class="eyebrow" style="margin-bottom:1rem">Narrative</p>
-                <p class="lede" style="max-width:40rem">${project.philosophy}</p>
+                <p class="eyebrow" style="margin-bottom:0.85rem">Narrative</p>
+                <p class="lede">${project.philosophy}</p>
               </div>
               <div class="reveal">
-                <p class="eyebrow" style="margin-bottom:1rem">Spatial sequence</p>
+                <p class="eyebrow" style="margin-bottom:0.85rem">Spatial sequence</p>
                 <ol class="sequence-list">
                   ${project.sequence
                     .map(
@@ -142,9 +137,9 @@ export function projectDetailPage(slug: string): PageModule {
             </div>
           </section>
 
-          <section class="section section-tight">
+          <section class="section-tight">
             <div class="container">
-              <p class="eyebrow reveal" style="margin-bottom:1.25rem">Materials</p>
+              <p class="eyebrow reveal" style="margin-bottom:1rem">Materials</p>
               <ul class="material-swatches reveal">
                 ${project.materials
                   .map(
@@ -160,7 +155,7 @@ export function projectDetailPage(slug: string): PageModule {
             </div>
           </section>
 
-          <section class="section section-tight">
+          <section class="section">
             <div class="container">
               <div class="section-heading reveal">
                 <p class="eyebrow">Continue</p>
@@ -174,11 +169,8 @@ export function projectDetailPage(slug: string): PageModule {
                     <div class="media">
                       <img src="${item.cover.src}" alt="${item.cover.alt}" loading="lazy" decoding="async" />
                     </div>
-                    <div class="journal-card__meta">
-                      <span>${item.number}</span>
-                      <span>${item.city}</span>
-                    </div>
                     <h3 class="journal-card__title">${item.title}</h3>
+                    <p class="journal-card__meta"><span>${item.city}</span><span>${item.year}</span></p>
                   </a>
                 `,
                   )
@@ -202,22 +194,8 @@ export function projectDetailPage(slug: string): PageModule {
       `
     },
     afterMount() {
-      setHeaderInverse(true)
       initReveals()
-      const hero = document.querySelector<HTMLElement>('.project-detail-hero-bleed')
-      const syncHeader = () => {
-        if (!hero) return
-        setHeaderInverse(hero.getBoundingClientRect().bottom > 120)
-      }
-      window.addEventListener('scroll', syncHeader, { passive: true })
-      syncHeader()
-
-      const lightboxCleanup = initLightbox()
-      return () => {
-        window.removeEventListener('scroll', syncHeader)
-        setHeaderInverse(false)
-        lightboxCleanup()
-      }
+      return initLightbox()
     },
   }
 }
