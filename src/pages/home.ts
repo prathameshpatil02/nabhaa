@@ -1,19 +1,15 @@
 import { site } from '../data/site'
 import { getFeaturedProjects, projects } from '../data/projects'
-import { services } from '../data/services'
-import { journalArticles } from '../data/journal'
+import { services, servicesIntro } from '../data/services'
+import { processIntro, processSteps } from '../data/process'
 import { renderFooter, sectionHeading } from '../components/shared'
 import { initReveals } from '../animations/reveals'
 import type { PageModule } from '../router'
 import { withBase } from '../utils/base'
 
 const featured = getFeaturedProjects()
-const heroProject = featured[0] ?? projects[0]
-const selectedWorks = featured.slice(0, 3)
-const featureProject = featured[1] ?? featured[0] ?? projects[0]
-const servicePreview = services.slice(0, 5)
-const journalPreview = journalArticles.slice(0, 3)
-const categories = Array.from(new Set(projects.map((p) => p.typology))).slice(0, 5)
+const heroProject = projects.find((project) => project.slug === 'living') ?? featured[0] ?? projects[0]
+const featureProject = featured[0] ?? projects[0]
 
 export const homePage: PageModule = {
   title: site.seo.title,
@@ -22,7 +18,7 @@ export const homePage: PageModule = {
   render() {
     return `
       <main id="main" class="page">
-        <section class="home-hero" aria-label="Featured interior">
+        <section class="home-hero" aria-label="Studio collection">
           <div class="home-hero__frame">
             <div class="home-hero__media">
               <img
@@ -34,7 +30,7 @@ export const homePage: PageModule = {
             </div>
             <div class="home-hero__caption">
               <p class="eyebrow">${heroProject.title}</p>
-              <p class="eyebrow">${heroProject.location}</p>
+              <p class="eyebrow">${site.descriptor}</p>
             </div>
           </div>
         </section>
@@ -50,7 +46,7 @@ export const homePage: PageModule = {
               loading="lazy"
               decoding="async"
             />
-            <p class="eyebrow">${site.name}</p>
+            <p class="eyebrow">${site.studioName}</p>
             <h1>${site.statement}</h1>
             <p class="lede">${site.manifesto}</p>
             <a class="btn btn--maroon" href="${withBase('/studio')}" data-link>About the studio</a>
@@ -60,10 +56,10 @@ export const homePage: PageModule = {
         <section class="section-tight">
           <div class="container">
             <div class="home-categories reveal">
-              ${categories
+              ${projects
                 .map(
-                  (category) =>
-                    `<a href="${withBase('/projects')}" data-link>${category}</a>`,
+                  (project) =>
+                    `<a href="${withBase(`/projects/${project.slug}`)}" data-link>${project.title}</a>`,
                 )
                 .join('')}
             </div>
@@ -73,29 +69,28 @@ export const homePage: PageModule = {
         <section class="section home-works-section">
           <div class="container">
             ${sectionHeading({
-              eyebrow: 'Selected work',
-              title: 'Projects',
+              eyebrow: 'Studio collections',
+              title: 'Spaces that reflect individuality',
               actionLabel: 'View all',
               actionHref: '/projects',
             })}
           </div>
-          <div class="home-works">
-            ${selectedWorks
+          <div class="collections-mosaic">
+            ${projects
               .map(
-                (project) => `
+                (project, index) => `
               <a
-                class="work-item reveal"
+                class="collection-card reveal collection-card--${index + 1}${project.orientation === 'portrait' ? ' collection-card--portrait' : ''}"
                 href="${withBase(`/projects/${project.slug}`)}"
                 data-link
                 data-cursor="VIEW"
               >
-                <div class="media work-item__media">
+                <div class="media collection-card__media">
                   <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
                 </div>
-                <div class="work-item__meta">
-                  <h3 class="work-item__title">${project.title}</h3>
-                  <span class="work-item__detail">${project.location}</span>
-                  <span class="work-item__detail">${project.year}</span>
+                <div class="collection-card__meta">
+                  <h3 class="collection-card__title">${project.title}</h3>
+                  <span class="collection-card__detail">${project.typology}</span>
                 </div>
               </a>
             `,
@@ -105,15 +100,23 @@ export const homePage: PageModule = {
         </section>
 
         <section class="section">
+          <div class="container home-philosophy reveal">
+            <p class="eyebrow">Philosophy</p>
+            <p>${site.tagline}</p>
+            <a class="btn btn--maroon" href="${withBase('/studio')}" data-link>Our philosophy</a>
+          </div>
+        </section>
+
+        <section class="section">
           <div class="container">
             ${sectionHeading({
-              eyebrow: 'Capabilities',
-              title: 'Services',
+              eyebrow: servicesIntro.eyebrow,
+              title: servicesIntro.title,
               actionLabel: 'All services',
               actionHref: '/services',
             })}
             <div class="home-services">
-              ${servicePreview
+              ${services
                 .map(
                   (service) => `
                 <a class="home-service reveal" href="${withBase('/services')}" data-link>
@@ -138,58 +141,45 @@ export const homePage: PageModule = {
               />
             </div>
             <div class="home-feature__copy">
-              <p class="eyebrow">Featured</p>
+              <p class="eyebrow">Collection</p>
               <h2 class="display display-md">${featureProject.title}</h2>
               <p class="lede">${featureProject.statement}</p>
               <a class="btn btn--maroon" href="${withBase(`/projects/${featureProject.slug}`)}" data-link>
-                View project
+                View collection
               </a>
             </div>
           </div>
         </section>
 
         <section class="section">
-          <div class="container home-philosophy reveal">
-            <p class="eyebrow">Approach</p>
-            <p>${site.statement}</p>
-            <a class="btn btn--maroon" href="${withBase('/studio')}" data-link>Our philosophy</a>
-          </div>
-        </section>
-
-        <section class="section">
           <div class="container">
-            ${sectionHeading({
-              eyebrow: 'Journal',
-              title: 'From the studio',
-              actionLabel: 'All entries',
-              actionHref: '/journal',
-            })}
-            <div class="home-journal">
-              ${journalPreview
+            <div class="section-heading reveal">
+              <p class="eyebrow">${processIntro.eyebrow}</p>
+              <h2 class="display display-sm">${processIntro.title}</h2>
+            </div>
+            <ol class="process-list">
+              ${processSteps
                 .map(
-                  (article) => `
-                <a class="journal-card reveal" href="${withBase(`/journal/${article.slug}`)}" data-link data-cursor="READ">
-                  <div class="media">
-                    <img src="${article.cover}" alt="${article.coverAlt}" loading="lazy" decoding="async" />
+                  (step) => `
+                <li class="process-item reveal">
+                  <span class="process-item__id">${step.id}</span>
+                  <div>
+                    <h3 class="process-item__title">${step.title}</h3>
+                    <p class="process-item__text">${step.text}</p>
                   </div>
-                  <div class="journal-card__meta">
-                    <span>${article.category}</span>
-                    <span>${article.date}</span>
-                  </div>
-                  <h3 class="journal-card__title">${article.title}</h3>
-                </a>
+                </li>
               `,
                 )
                 .join('')}
-            </div>
+            </ol>
           </div>
         </section>
 
         <section class="section">
           <div class="container contact-invite reveal">
-            <p class="eyebrow">Contact</p>
-            <h2 class="display display-md">Let's create a place worth remembering.</h2>
-            <p class="lede">Share a few details about your project. The studio responds with care.</p>
+            <p class="eyebrow">Let's connect</p>
+            <h2 class="display display-md">${site.closing}</h2>
+            <p class="lede">Call ${site.phone} or write to ${site.email}.</p>
             <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Get in touch</a>
           </div>
         </section>

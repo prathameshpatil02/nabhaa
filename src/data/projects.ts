@@ -1,16 +1,22 @@
 /**
  * ============================================================
- * NABHAA — Projects Data (EDIT / REPLACE IMAGES HERE)
+ * NABHAA — Studio Collections (EDIT HERE)
  * ============================================================
- * Swap image paths under /public/assets/images/projects/
- * Slugs drive URLs: /projects/courtyard-residence
+ * Interiors drawn from the company profile.
+ * These are spatial studies from the studio portfolio, not invented named projects.
  */
 
+import { withBase } from '../utils/base'
+
+const image = (file: string) => withBase(`/assets/images/collections/${file}`)
+
 export type ProjectLayout = 'wide' | 'medium' | 'full' | 'narrow' | 'split'
+export type ProjectOrientation = 'landscape' | 'portrait'
 
 export interface ProjectImage {
   src: string
   alt: string
+  orientation?: ProjectOrientation
 }
 
 export interface Project {
@@ -19,12 +25,12 @@ export interface Project {
   number: string
   title: string
   typology: string
-  location: string
-  city: string
-  year: string
-  area: string
+  location?: string
+  city?: string
+  year?: string
+  area?: string
   services: string[]
-  status: string
+  status?: string
   cover: ProjectImage
   secondary?: ProjectImage
   gallery: ProjectImage[]
@@ -33,278 +39,244 @@ export interface Project {
   philosophy: string
   sequence: string[]
   layout: ProjectLayout
+  orientation: ProjectOrientation
   featured: boolean
 }
 
 export const projects: Project[] = [
   {
     id: '01',
-    slug: 'courtyard-residence',
+    slug: 'living',
     number: '01',
-    title: 'Courtyard Residence',
-    typology: 'Private Residence',
-    location: 'Pune, India',
-    city: 'Pune',
-    year: '2026',
-    area: '620 sq.m',
-    services: ['Architecture', 'Interior Architecture', 'Landscape'],
-    status: 'In Progress',
+    title: 'Living',
+    typology: 'Residential Interior',
+    services: ['Interior Architecture & Design', 'Residential Interiors'],
     layout: 'wide',
+    orientation: 'landscape',
     featured: true,
     cover: {
-      src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Sunlit courtyard residence with stone walls and deep shadows',
+      src: image('collection-living.jpg'),
+      alt: 'Living room with layered ceiling, media wall, mural niche and marble floor',
     },
     secondary: {
-      src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Courtyard planting against textured plaster',
+      src: image('botanical-niche.jpg'),
+      alt: 'Botanical mural niche with warm cove lighting',
+      orientation: 'portrait',
     },
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Courtyard with tree and warm plaster walls',
+        src: image('collection-living.jpg'),
+        alt: 'Living room with layered ceiling, media wall, mural niche and marble floor',
+        orientation: 'landscape',
       },
       {
-        src: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Interior living space with timber and stone',
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Architectural opening framing landscape',
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Material detail of stone and wood junction',
+        src: image('botanical-niche.jpg'),
+        alt: 'Botanical mural niche with warm cove lighting',
+        orientation: 'portrait',
       },
     ],
-    materials: ['Local basalt', 'Lime plaster', 'Teak', 'Brass fittings', 'Kadappa stone'],
+    materials: ['Marble', 'Textured wall finish', 'Timber joinery', 'Brass lighting', 'Mural'],
     statement:
-      'Courtyard Residence explores the relationship between mass, light and landscape through a sequence of sheltered courtyards.',
+      'A living room composed as a sequence of layers — ceiling, wall, niche and floor — so the room feels defined rather than filled.',
     philosophy:
-      'Rather than placing rooms around a garden, the house is composed as a series of thresholds — shaded, open, and enclosed — that modulate climate and intimacy throughout the day.',
+      'The media wall, botanical niche and seating sit in one clear composition. Light is used to edge the architecture, and each surface has a role in the story of the room.',
     sequence: [
-      'Arrival court under a filtered canopy',
-      'Central courtyard as the climatic heart',
-      'Living rooms opening to morning light',
-      'Private wing oriented toward evening shade',
+      'Arrival across the marble floor',
+      'Seating gathered toward the media wall',
+      'Botanical niche as a lit pause in the plan',
     ],
   },
   {
     id: '02',
-    slug: 'house-of-light',
+    slug: 'bedroom',
     number: '02',
-    title: 'House of Light',
-    typology: 'Private Residence',
-    location: 'Mumbai, India',
-    city: 'Mumbai',
-    year: '2025',
-    area: '480 sq.m',
-    services: ['Architecture', 'Interior Architecture'],
-    status: 'Completed',
-    layout: 'split',
+    title: 'Bedroom',
+    typology: 'Residential Interior',
+    services: ['Residential Interiors', 'Furniture & Custom Design'],
+    layout: 'full',
+    orientation: 'landscape',
     featured: true,
     cover: {
-      src: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Contemporary residence with luminous double-height living space',
-    },
-    secondary: {
-      src: 'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Light pouring across a stair void',
+      src: image('collection-bedroom.jpg'),
+      alt: 'Bedroom with botanical mural, sage textiles and integrated bedside joinery',
     },
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Light pouring across a stair void',
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Minimal interior with warm materials',
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Facade detail with deep reveals',
+        src: image('collection-bedroom.jpg'),
+        alt: 'Bedroom with botanical mural, sage textiles and integrated bedside joinery',
+        orientation: 'landscape',
       },
     ],
-    materials: ['Fair-faced concrete', 'Italian marble', 'Walnut', 'Brushed brass'],
+    materials: ['Custom joinery', 'Upholstered headboard', 'Mural', 'Linen', 'Warm lighting'],
     statement:
-      'House of Light is calibrated around a vertical void that draws monsoon-soft daylight deep into the plan.',
+      'A bedroom designed for rest: quiet joinery, a botanical mural and lighting that stays close to the bed.',
     philosophy:
-      'In a dense urban plot, light becomes the primary site condition. Every room leans toward a shared luminous core rather than competing for street frontage.',
+      'Storage, bedside surfaces and seating are drawn into the architecture so the room remains calm. Texture and a muted palette give the space individuality without excess.',
     sequence: [
-      'Compressed entrance passage',
-      'Double-height light well',
-      'Gallery overlooking the void',
-      'Roof terrace open to sky',
+      'Wardrobe wall as a quiet threshold',
+      'Bed set against the mural',
+      'Desk and shelving for daily use',
     ],
   },
   {
     id: '03',
-    slug: 'material-office',
+    slug: 'media-lounge',
     number: '03',
-    title: 'The Material Office',
-    typology: 'Workplace',
-    location: 'Pune, India',
-    city: 'Pune',
-    year: '2025',
-    area: '1,200 sq.m',
-    services: ['Interior Architecture', 'Spatial Design', 'Workplace'],
-    status: 'Completed',
-    layout: 'full',
+    title: 'Media Lounge',
+    typology: 'Residential Interior',
+    services: ['Interior Architecture & Design', 'Furniture & Custom Design'],
+    layout: 'split',
+    orientation: 'landscape',
     featured: true,
     cover: {
-      src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Material-rich workplace interior with timber and soft light',
+      src: image('collection-media.jpg'),
+      alt: 'Media lounge with textured plaster wall, marble console and mirrored panels',
+    },
+    secondary: {
+      src: image('media-wall.jpg'),
+      alt: 'Media wall with patterned panel, timber console and cove lighting',
+      orientation: 'portrait',
     },
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Collaborative workspace with natural light',
+        src: image('collection-media.jpg'),
+        alt: 'Media lounge with textured plaster wall, marble console and mirrored panels',
+        orientation: 'landscape',
       },
       {
-        src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Meeting room with tactile surfaces',
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Quiet focus booth with warm finishes',
+        src: image('media-wall.jpg'),
+        alt: 'Media wall with patterned panel, timber console and cove lighting',
+        orientation: 'portrait',
       },
     ],
-    materials: ['Oak panelling', 'Microcement', 'Linen acoustics', 'Blackened steel'],
+    materials: ['Textured plaster', 'Marble', 'Mirror', 'Brass detailing', 'Upholstery'],
     statement:
-      'The Material Office treats the workplace as a calibrated landscape of focus, gathering and pause.',
+      'A compact lounge where the television wall, console and seating are composed as one interior.',
     philosophy:
-      'Instead of open-plan uniformity, the interior is composed like a city — streets, rooms, courtyards — so people can choose how they work.',
+      'Texture, reflection and a restrained palette keep the room visually rich without crowding it. Storage and display sit within the architecture of the wall.',
     sequence: [
-      'Arrival gallery of material samples',
-      'Central agora for gathering',
-      'Quiet studios for deep work',
-      'Terrace rooms for informal exchange',
+      'Joinery wall with open shelving',
+      'Media wall in textured plaster',
+      'Mirrored plane reflecting the seating',
     ],
   },
   {
     id: '04',
-    slug: 'terra-villa',
+    slug: 'study',
     number: '04',
-    title: 'Terra Villa',
-    typology: 'Holiday Residence',
-    location: 'Lonavala, India',
-    city: 'Lonavala',
-    year: '2024',
-    area: '740 sq.m',
-    services: ['Architecture', 'Interiors', 'Landscape'],
-    status: 'Completed',
-    layout: 'wide',
+    title: 'Study',
+    typology: 'Workspace',
+    services: ['Commercial & Workspace Design', 'Furniture & Custom Design'],
+    layout: 'narrow',
+    orientation: 'portrait',
     featured: true,
     cover: {
-      src: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Hill villa nestled among trees with warm stone facade',
+      src: image('collection-study.jpg'),
+      alt: 'Study with botanical mural, custom desk, lit shelving and integrated storage',
+      orientation: 'portrait',
     },
     secondary: {
-      src: 'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Pool terrace overlooking the valley',
+      src: image('botanical-niche.jpg'),
+      alt: 'Botanical mural detail from the same interior language',
+      orientation: 'portrait',
     },
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Pool terrace overlooking the valley',
+        src: image('collection-study.jpg'),
+        alt: 'Study with botanical mural, custom desk, lit shelving and integrated storage',
+        orientation: 'portrait',
       },
       {
-        src: 'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Indoor outdoor living pavilion',
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Bedroom opening to landscape',
+        src: image('botanical-niche.jpg'),
+        alt: 'Close view of the botanical mural and warm cove lighting',
+        orientation: 'portrait',
       },
     ],
-    materials: ['Laterite', 'Rammed earth accents', 'Reclaimed timber', 'Cane'],
+    materials: ['Timber floor', 'Custom desk', 'Mural', 'Lacquered storage', 'Cove lighting'],
     statement:
-      'Terra Villa settles into the hillside as a series of stepped platforms rather than a singular object.',
+      'A room arranged around a botanical niche, a continuous desk and quiet storage, with space kept for rest.',
     philosophy:
-      'The architecture borrows the language of the land — retained earth, long eaves, and rooms that open to monsoon winds.',
+      'The room is planned around use: a continuous work surface, concealed storage, a botanical backdrop and a rest setting held in one lit composition.',
     sequence: [
-      'Forest path arrival',
-      'Lower living pavilion',
-      'Mid-level sleeping courts',
-      'Upper lookout deck',
+      'Window and mural as the far wall',
+      'Desk and storage running the length of the room',
+      'A rest setting kept close to the work surface',
     ],
   },
   {
     id: '05',
-    slug: 'urban-retreat',
+    slug: 'dining',
     number: '05',
-    title: 'Urban Retreat',
-    typology: 'Apartment Interior',
-    location: 'Mumbai, India',
-    city: 'Mumbai',
-    year: '2024',
-    area: '210 sq.m',
-    services: ['Interior Architecture', 'Spatial Design'],
-    status: 'Completed',
-    layout: 'narrow',
+    title: 'Dining',
+    typology: 'Residential Interior',
+    services: ['Residential Interiors', 'Furniture & Custom Design'],
+    layout: 'medium',
+    orientation: 'portrait',
     featured: false,
     cover: {
-      src: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Calm urban apartment with soft neutrals and crafted joinery',
+      src: image('dining.jpg'),
+      alt: 'Dining interior with floral wallcovering, brass globe chandelier and mirrored panels',
+      orientation: 'portrait',
+    },
+    secondary: {
+      src: image('dining-chandelier.jpg'),
+      alt: 'Brass globe chandelier against the floral dining wall',
+      orientation: 'landscape',
     },
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Living room with curated furniture and soft light',
+        src: image('dining.jpg'),
+        alt: 'Dining interior with floral wallcovering, brass globe chandelier and mirrored panels',
+        orientation: 'portrait',
       },
       {
-        src: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Kitchen with stone counter and quiet detailing',
+        src: image('dining-chandelier.jpg'),
+        alt: 'Brass globe chandelier against the floral dining wall',
+        orientation: 'landscape',
       },
     ],
-    materials: ['Travertine', 'Ash veneer', 'Linen', 'Brass hardware'],
+    materials: ['Floral wallcovering', 'Brass', 'Mirror', 'Marble'],
     statement:
-      'Urban Retreat turns a dense apartment into a sequence of quiet rooms calibrated for rest and gathering.',
+      'A dining setting defined by pattern, reflection and a single lighting gesture above the table.',
     philosophy:
-      'Storage, light and thresholds do the architectural work — so the home can feel spacious without theatrical gestures.',
+      'The floral wall, brass frames and chandelier give the room its identity. Mirrors extend the space without adding more furniture.',
     sequence: [
-      'Muted entry foyer',
-      'Open living with filtered light',
-      'Private suite as a quiet chamber',
+      'Chandelier marking the centre of the table',
+      'Floral wall as the backdrop',
+      'Mirrored panels opening the room',
     ],
   },
   {
     id: '06',
-    slug: 'studio-27',
+    slug: 'threshold',
     number: '06',
-    title: 'Studio 27',
-    typology: 'Creative Studio',
-    location: 'Pune, India',
-    city: 'Pune',
-    year: '2023',
-    area: '340 sq.m',
-    services: ['Architecture', 'Interior Architecture'],
-    status: 'Completed',
-    layout: 'medium',
+    title: 'Threshold',
+    typology: 'Residential Interior',
+    services: ['Interior Architecture & Design', 'Space Planning & Layout Development'],
+    layout: 'wide',
+    orientation: 'portrait',
     featured: false,
     cover: {
-      src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Creative studio with high ceilings and crafted worktables',
+      src: image('threshold.jpg'),
+      alt: 'Interior threshold with mandala wall, timber arch and warm lighting',
+      orientation: 'portrait',
     },
     gallery: [
       {
-        src: 'https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Workshop bay with north light',
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Library corner with timber shelving',
+        src: image('threshold.jpg'),
+        alt: 'Interior threshold with mandala wall, timber arch and warm lighting',
+        orientation: 'portrait',
       },
     ],
-    materials: ['Exposed brick', 'Polished concrete', 'Pine plywood', 'Industrial brass'],
+    materials: ['Timber', 'Decorative wall finish', 'Glass screen', 'Warm lighting'],
     statement:
-      'Studio 27 is a working atelier where making, meeting and thinking share the same generous volume.',
+      'A threshold between rooms, composed with a timber arch, a lit niche and a patterned wall.',
     philosophy:
-      'The project resists the corporate office type. Daylight, workbenches and a long communal table define the culture of the place.',
+      'The passage is treated as a designed moment. Light, material and a crafted opening give the transition its own character.',
     sequence: [
-      'Street-facing gallery',
-      'Central making hall',
-      'Mezzanine for quiet work',
+      'Patterned wall and pendant lighting',
+      'Timber arch framing the next room',
+      'Screened opening holding privacy and light',
     ],
   },
 ]

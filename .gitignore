@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 public/assets/logo/_broken_export/
+tmp-pdf-pages/
+tmp-screenshots/
 
 # Editor directories and files
 .vscode/*

@@ -2,32 +2,39 @@
  * ============================================================
  * NABHAA — Design Process (EDIT HERE)
  * ============================================================
+ * Source: company profile, Our Design Process
  */
+
+export const processIntro = {
+  eyebrow: 'Our design process',
+  title: 'Every great space begins with a conversation.',
+  text: 'We follow a thoughtful, collaborative process that transforms ideas into carefully considered spaces. Each stage is an opportunity to refine, explore and bring the original vision closer to reality.',
+} as const
 
 export const processSteps = [
   {
     id: '01',
-    title: 'Listen',
-    text: 'Site, climate, ritual and ambition are read before a single line is drawn.',
+    title: 'Discover',
+    text: 'Understanding the people, their aspirations, lifestyle, requirements and the possibilities within the space.',
   },
   {
     id: '02',
-    title: 'Compose',
-    text: 'Mass, void and light are arranged into a clear spatial idea — the project’s spine.',
+    title: 'Envision',
+    text: 'Translating ideas into concepts through spatial planning, mood boards, material palettes and visual exploration.',
   },
   {
     id: '03',
-    title: 'Materialise',
-    text: 'Stone, timber, plaster and metal are chosen for honesty, climate and time.',
+    title: 'Develop',
+    text: 'Refining the concept through detailed drawings, material selections, technical detailing and design coordination.',
   },
   {
     id: '04',
-    title: 'Detail',
-    text: 'Junctions, thresholds and joinery are refined until intention survives construction.',
+    title: 'Realise',
+    text: 'Bringing the design to life through careful execution, attention to detail and a commitment to the original vision.',
   },
   {
     id: '05',
-    title: 'Inhabit',
-    text: 'The finished place is measured by daily life — seasons, silence and use.',
+    title: 'Experience',
+    text: 'The final result — a space that feels natural, functions effortlessly and tells its own story.',
   },
 ] as const

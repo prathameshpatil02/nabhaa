@@ -9,7 +9,14 @@ export function initReveals(scope: ParentNode = document): void {
     return
   }
 
+  const revealIfVisible = (el: HTMLElement, threshold: number) => {
+    if (el.getBoundingClientRect().top < window.innerHeight * threshold) {
+      el.classList.add('is-in')
+    }
+  }
+
   scope.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+    revealIfVisible(el, 0.88)
     ScrollTrigger.create({
       trigger: el,
       start: 'top 88%',
@@ -18,6 +25,7 @@ export function initReveals(scope: ParentNode = document): void {
   })
 
   scope.querySelectorAll<HTMLElement>('.clip-reveal').forEach((el) => {
+    revealIfVisible(el, 0.9)
     ScrollTrigger.create({
       trigger: el,
       start: 'top 90%',
@@ -32,6 +40,14 @@ export function initReveals(scope: ParentNode = document): void {
       onEnter: () => el.classList.add('is-in'),
     })
   })
+
+  window.setTimeout(() => {
+    scope.querySelectorAll<HTMLElement>('.reveal, .clip-reveal, .construction-line').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.98) {
+        el.classList.add('is-in')
+      }
+    })
+  }, 900)
 }
 
 export function initParallax(scope: ParentNode = document): void {

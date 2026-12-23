@@ -1,6 +1,6 @@
 # NABHAA Website
 
-Official static website for **NABHAA** — Architecture · Interiors · Spatial Design.
+Official static website for **NABHAA Design Studio** — Interior Design · Spatial Storytelling.
 
 Brand assets sourced from `NABHAA_COMPLETE_BRAND_ASSET_PACKAGE`.
 
@@ -26,9 +26,9 @@ npm run preview
 
 This repo deploys automatically via GitHub Actions to:
 
-`https://prathameshpatil02.github.io/nabhaa/`
+`https://nabhaadesignstudio.com/`
 
-Vite `base` is set to `/nabhaa/`. After push to `main`, open **Settings → Pages** and confirm source is **GitHub Actions**.
+Vite `base` is set to `/` for the custom domain. After push to `main`, open **Settings → Pages** and confirm source is **GitHub Actions**.
 
 ## Brand assets used
 
@@ -46,8 +46,8 @@ Vite `base` is set to `/nabhaa/`. After push to `main`, open **Settings → Page
 
 From brand `FONT_RECORD.txt` exploration:
 
-- Display: **Noto Serif** (modern literary serif candidate)
-- UI / body: **Manrope** (precise modern sans)
+- Display: **Cormorant Garamond**
+- UI / body: **Manrope**
 
 Verify commercial font licensing before final adoption.
 
@@ -69,11 +69,10 @@ Exact brand package values:
 | --- | --- |
 | Logo paths | `src/data/site.ts` |
 | Contact / identity | `src/data/site.ts` |
-| Projects + image URLs | `src/data/projects.ts` |
-| Local project images | `public/assets/images/projects/` |
+| Studio collections + images | `src/data/projects.ts` |
+| Local collection images | `public/assets/images/collections/` |
 | Studio | `src/data/studio.ts` |
 | Services | `src/data/services.ts` |
-| Journal | `src/data/journal.ts` |
 | Hero image | `src/pages/home.ts` |
 | Contact form endpoint | `src/pages/contact.ts` |
 
@@ -81,9 +80,7 @@ Exact brand package values:
 
 - `/`
 - `/projects`
-- `/projects/:slug` (e.g. `/projects/courtyard-residence`)
+- `/projects/:slug` (e.g. `/projects/living`)
 - `/studio`
 - `/services`
-- `/journal`
-- `/journal/:slug`
 - `/contact`

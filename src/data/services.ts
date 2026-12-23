@@ -2,7 +2,12 @@
  * ============================================================
  * NABHAA — Services Data (EDIT HERE)
  * ============================================================
+ * Source: company profile, What We Do
  */
+
+import { withBase } from '../utils/base'
+
+const image = (file: string) => withBase(`/assets/images/collections/${file}`)
 
 export interface Service {
   id: string
@@ -13,95 +18,82 @@ export interface Service {
   imageAlt: string
 }
 
+export const servicesIntro = {
+  eyebrow: 'What we do',
+  title: 'A complete approach to shaping spaces.',
+} as const
+
 export const services: Service[] = [
   {
-    id: 'architecture',
-    title: 'Architecture',
-    short: 'Buildings shaped by climate, craft and proportion.',
-    description:
-      'From residences to adaptive workplaces, we design buildings as calibrated sequences of space — attentive to light, structure, and the character of place.',
-    image:
-      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Architectural concrete facade with precise openings',
-  },
-  {
     id: 'interior-architecture',
-    title: 'Interior Architecture',
-    short: 'Rooms composed as spatial experiences.',
+    title: 'Interior Architecture & Design',
+    short: 'Spaces composed with intent.',
     description:
-      'Interiors are not applied finishes. We design thresholds, volumes, joinery and material junctions so everyday life feels considered and calm.',
-    image:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Refined interior with warm materials and soft daylight',
-  },
-  {
-    id: 'spatial-design',
-    title: 'Spatial Design',
-    short: 'Atmospheres for brands, culture and gathering.',
-    description:
-      'We shape experiential environments — galleries, hospitality rooms, brand spaces — where movement, material and narrative align.',
-    image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Spatial sequence with textured walls and filtered light',
+      'We shape interiors as complete spatial stories — planning, volume, material and detail working together so every element has intention.',
+    image: image('collection-living.jpg'),
+    imageAlt: 'Living interior with layered ceiling, media wall and marble floor',
   },
   {
     id: 'residential',
-    title: 'Residential Design',
-    short: 'Homes that hold memory and quiet luxury.',
+    title: 'Residential Interiors',
+    short: 'Homes that feel personal and lasting.',
     description:
-      'Houses and apartments designed around family rituals, climatic comfort, and a lasting relationship with landscape and light.',
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Residential courtyard with stone and planting',
+      'Homes designed around the people who live there — rooms that feel natural, function easily and hold a sense of belonging.',
+    image: image('collection-bedroom.jpg'),
+    imageAlt: 'Bedroom interior with botanical mural and integrated joinery',
   },
   {
     id: 'commercial',
-    title: 'Commercial Design',
-    short: 'Workplaces and retail with lasting presence.',
+    title: 'Commercial & Workspace Design',
+    short: 'Places that support how people work and gather.',
     description:
-      'Commercial environments designed for clarity, dignity and craft — places people want to return to, not merely pass through.',
-    image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Commercial interior with architectural presence',
+      'Workspaces and commercial interiors planned for clarity, comfort and character, with layouts that serve daily use.',
+    image: image('collection-study.jpg'),
+    imageAlt: 'Study and workspace with custom desk, storage and botanical mural',
   },
   {
-    id: 'hospitality',
-    title: 'Hospitality',
-    short: 'Spaces of welcome, pause and delight.',
+    id: 'space-planning',
+    title: 'Space Planning & Layout Development',
+    short: 'Plans that unlock the possibilities of a room.',
     description:
-      'Hotels, dining rooms and retreats where material honesty and atmospheric lighting create memorable stays.',
-    image:
-      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Hospitality pavilion opening to landscape',
+      'We study circulation, proportion and adjacency so each layout supports lifestyle, function and the character of the space.',
+    image: image('threshold.jpg'),
+    imageAlt: 'Interior threshold with timber arch, screen and layered lighting',
   },
   {
-    id: 'workplace',
-    title: 'Workplace',
-    short: 'Studios and offices as landscapes of work.',
+    id: 'visualisation',
+    title: '3D Visualisation & Rendering',
+    short: 'See the space before it is built.',
     description:
-      'We design workplaces as varied spatial ecologies — focus, collaboration, solitude — grounded in acoustic comfort and daylight.',
-    image:
-      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Daylit workplace with collaborative tables',
+      'Visual studies help refine form, light, material and atmosphere before work begins on site.',
+    image: image('collection-media.jpg'),
+    imageAlt: 'Media lounge interior with textured plaster wall and marble console',
   },
   {
-    id: 'renovation',
-    title: 'Renovation / Adaptive Reuse',
-    short: 'New life for existing fabric.',
+    id: 'furniture',
+    title: 'Furniture & Custom Design',
+    short: 'Pieces made for the room they belong to.',
     description:
-      'We read existing buildings carefully — retaining what holds character, and transforming what no longer serves — with restraint and precision.',
-    image:
-      'https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Renovated architectural interior with layered materials',
+      'Custom furniture, joinery and detailing are developed as part of the interior, so storage, seating and surfaces belong to the whole composition.',
+    image: image('dining.jpg'),
+    imageAlt: 'Dining interior with floral wall, brass globe chandelier and mirrored panels',
   },
   {
-    id: 'bim',
-    title: 'BIM / Design Development',
-    short: 'Rigour from concept to construction.',
+    id: 'drawings',
+    title: 'Working & Technical Drawings',
+    short: 'Drawings that carry the design into making.',
     description:
-      'Detailed design development and BIM coordination that protect architectural intent through fabrication and site execution.',
-    image:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80',
-    imageAlt: 'Architectural drawings and models on a worktable',
+      'Detailed drawings, material selections and technical documentation keep the original concept precise through fabrication and installation.',
+    image: image('botanical-niche.jpg'),
+    imageAlt: 'Botanical mural niche framed by warm cove lighting',
+  },
+  {
+    id: 'coordination',
+    title: 'Design Coordination & Execution',
+    short: 'From drawing to a finished, lived-in space.',
+    description:
+      'We coordinate the work on site with care, protecting the original vision through execution and finishing.',
+    image: image('kitchen-site.jpg'),
+    imageAlt: 'Interior during execution, with ceiling details and joinery in progress',
   },
 ]

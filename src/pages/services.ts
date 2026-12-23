@@ -1,4 +1,4 @@
-import { services } from '../data/services'
+import { services, servicesIntro } from '../data/services'
 import { site } from '../data/site'
 import { renderFooter } from '../components/shared'
 import { initReveals } from '../animations/reveals'
@@ -8,27 +8,27 @@ import { withBase } from '../utils/base'
 export const servicesPage: PageModule = {
   title: `Services — ${site.name}`,
   description:
-    'Architecture, interior architecture, spatial design and related services by NABHAA.',
+    'Interior architecture, residential and workspace design, space planning, visualisation, custom furniture, drawings and execution by NABHAA.',
   render() {
     return `
       <main id="main" class="page">
         <section class="container page-hero">
-          <p class="eyebrow reveal">Services</p>
-          <h1 class="reveal">How we work</h1>
+          <p class="eyebrow reveal">${servicesIntro.eyebrow}</p>
+          <h1 class="reveal">${servicesIntro.title}</h1>
           <p class="lede reveal">
-            Each engagement begins with a clear spatial idea — then develops through material, detail and construction.
+            From the first conversation to the finished room, each service is part of one considered process.
           </p>
         </section>
 
         <section class="section-tight">
           <div class="container services-layout">
-            <div class="services-media reveal" data-services-media aria-hidden="true">
+            <div class="services-media reveal" data-services-media>
               ${services
                 .map(
                   (service, index) => `
                 <img
                   src="${service.image}"
-                  alt=""
+                  alt="${index === 0 ? service.imageAlt : ''}"
                   data-service-image="${service.id}"
                   class="${index === 0 ? 'is-active' : ''}"
                   loading="${index === 0 ? 'eager' : 'lazy'}"
@@ -38,14 +38,13 @@ export const servicesPage: PageModule = {
                 )
                 .join('')}
             </div>
-            <div class="services-list" role="list">
+            <div class="services-list">
               ${services
                 .map(
                   (service, index) => `
                 <button
                   class="service-item ${index === 0 ? 'is-active' : ''} reveal"
                   type="button"
-                  role="listitem"
                   data-service="${service.id}"
                   aria-expanded="${index === 0 ? 'true' : 'false'}"
                 >
@@ -64,7 +63,7 @@ export const servicesPage: PageModule = {
         <section class="cta-band">
           <div class="container cta-band__inner reveal">
             <p class="eyebrow">Next</p>
-            <h2 class="display display-sm">Tell us about the place you want to create.</h2>
+            <h2 class="display display-sm">Tell us about the space you want to create.</h2>
             <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Begin a project</a>
           </div>
         </section>

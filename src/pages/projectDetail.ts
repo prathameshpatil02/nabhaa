@@ -7,20 +7,22 @@ import type { PageModule } from '../router'
 import { withBase } from '../utils/base'
 
 const materialColors: Record<string, string> = {
-  stone: '#D9C6B3',
-  plaster: '#EFE9DE',
+  marble: '#E8E4DC',
   timber: '#8A3F3A',
   wood: '#8A3F3A',
-  teak: '#6B3E2E',
-  oak: '#A67C52',
   brass: '#B18A52',
-  concrete: '#9A9590',
-  marble: '#E8E4DC',
-  steel: '#4A4744',
-  brick: '#8A3F3A',
-  earth: '#B7A993',
+  mural: '#8A6A4A',
   linen: '#E7DFD2',
-  cane: '#C4A574',
+  plaster: '#D9C6B3',
+  mirror: '#C9C4BC',
+  joinery: '#C4A574',
+  upholstery: '#B7A993',
+  wallcovering: '#C9A3A8',
+  glass: '#D5DDE3',
+  lighting: '#C4A574',
+  textile: '#B7A993',
+  floor: '#C4B7A4',
+  lacquer: '#EFE9DE',
 }
 
 function swatchFor(material: string): string {
@@ -39,14 +41,14 @@ export function projectDetailPage(slug: string): PageModule {
 
   if (!project) {
     return {
-      title: `Project not found — ${site.name}`,
+      title: `Collection not found — ${site.name}`,
       description: site.seo.description,
       render() {
         return `
           <main id="main" class="page not-found">
             <p class="eyebrow">404</p>
-            <h1 class="display display-md">This project could not be found.</h1>
-            <a class="btn btn--maroon" href="${withBase('/projects')}" data-link>Back to projects</a>
+            <h1 class="display display-md">This collection could not be found.</h1>
+            <a class="btn btn--maroon" href="${withBase('/projects')}" data-link>Back to collections</a>
           </main>
         `
       },
@@ -64,25 +66,22 @@ export function projectDetailPage(slug: string): PageModule {
     render() {
       return `
         <main id="main" class="page">
-          <section class="project-open project-open--bleed">
+          <section class="project-open project-open--bleed${project.orientation === 'portrait' ? ' project-open--portrait' : ''}">
             <div class="project-open__media reveal">
               <img src="${project.cover.src}" alt="${project.cover.alt}" fetchpriority="high" decoding="async" />
             </div>
             <div class="project-open__intro reveal">
               <p class="eyebrow">${project.typology}</p>
               <h1 class="display display-lg">${project.title}</h1>
-              <p class="lede">${project.location} · ${project.year}</p>
+              <p class="lede">${site.studioName}</p>
             </div>
           </section>
 
           <section class="section-tight">
             <div class="container project-facts reveal">
-              <div class="meta-item"><span>Location</span><strong>${project.location}</strong></div>
-              <div class="meta-item"><span>Year</span><strong>${project.year}</strong></div>
+              <div class="meta-item"><span>Collection</span><strong>${project.number}</strong></div>
               <div class="meta-item"><span>Typology</span><strong>${project.typology}</strong></div>
-              <div class="meta-item"><span>Area</span><strong>${project.area}</strong></div>
               <div class="meta-item"><span>Services</span><strong>${project.services.join(' · ')}</strong></div>
-              <div class="meta-item"><span>Status</span><strong>${project.status}</strong></div>
             </div>
           </section>
 
@@ -93,13 +92,13 @@ export function projectDetailPage(slug: string): PageModule {
           </section>
 
           <section class="section">
-            <div class="container project-gallery">
+            <div class="container project-gallery ${gallery.length === 1 ? 'project-gallery--single' : ''} ${project.orientation === 'portrait' ? 'project-gallery--portrait' : ''}">
               ${gallery
                 .map(
                   (image, i) => `
                 <button
                   type="button"
-                  class="media clip-reveal"
+                  class="media clip-reveal${(image.orientation ?? project.orientation) === 'portrait' ? ' media--portrait' : ''}"
                   data-lightbox="${image.src}"
                   data-lightbox-alt="${image.alt}"
                   data-cursor="EXPLORE"
@@ -159,18 +158,18 @@ export function projectDetailPage(slug: string): PageModule {
             <div class="container">
               <div class="section-heading reveal">
                 <p class="eyebrow">Continue</p>
-                <h2 class="display display-sm">Related projects</h2>
+                <h2 class="display display-sm">More collections</h2>
               </div>
               <div class="related-grid">
                 ${related
                   .map(
                     (item) => `
-                  <a class="journal-card reveal" href="${withBase(`/projects/${item.slug}`)}" data-link data-cursor="VIEW">
+                  <a class="journal-card reveal${item.orientation === 'portrait' ? ' journal-card--portrait' : ''}" href="${withBase(`/projects/${item.slug}`)}" data-link data-cursor="VIEW">
                     <div class="media">
                       <img src="${item.cover.src}" alt="${item.cover.alt}" loading="lazy" decoding="async" />
                     </div>
                     <h3 class="journal-card__title">${item.title}</h3>
-                    <p class="journal-card__meta"><span>${item.city}</span><span>${item.year}</span></p>
+                    <p class="journal-card__meta"><span>${item.typology}</span></p>
                   </a>
                 `,
                   )
@@ -181,12 +180,12 @@ export function projectDetailPage(slug: string): PageModule {
 
           <section class="container page-next reveal">
             <div>
-              <p class="page-next__label">Next project</p>
+              <p class="page-next__label">Next collection</p>
               <a href="${withBase(`/projects/${next.slug}`)}" data-link>
                 <h2 class="page-next__title">${next.title}</h2>
               </a>
             </div>
-            <a class="btn btn--maroon" href="${withBase('/projects')}" data-link>All projects</a>
+            <a class="btn btn--maroon" href="${withBase('/projects')}" data-link>All collections</a>
           </section>
 
           ${renderFooter()}

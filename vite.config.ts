@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 
-// Project site: https://<user>.github.io/nabhaa/
+// Custom domain site: https://nabhaadesignstudio.com/
 export default defineConfig({
-  base: '/nabhaa/',
+  base: '/',
   server: {
     port: 5173,
     open: false,

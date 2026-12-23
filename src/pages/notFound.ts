@@ -12,7 +12,7 @@ export const notFoundPage: PageModule = {
             <p class="eyebrow">404</p>
             <h1 class="display display-md">This room does not exist.</h1>
             <p class="lede" style="margin-inline:auto">
-              The page you are looking for has moved, or was never drawn into the plan.
+              The page you are looking for has moved, or was never part of the studio site.
             </p>
             <a class="btn btn--maroon" href="${withBase('/')}" data-link>Return home</a>
           </main>

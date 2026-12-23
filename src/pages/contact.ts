@@ -5,15 +5,15 @@ import type { PageModule } from '../router'
 
 export const contactPage: PageModule = {
   title: `Contact — ${site.name}`,
-  description: 'Start a conversation with NABHAA about architecture, interiors or spatial design.',
+  description: 'Start a conversation with NABHAA Design Studio about your interior.',
   render() {
     return `
       <main id="main" class="page">
         <section class="container page-hero">
-          <p class="eyebrow reveal">Contact</p>
-          <h1 class="reveal">Let's create a place worth remembering.</h1>
+          <p class="eyebrow reveal">Let's connect</p>
+          <h1 class="reveal">${site.closing}</h1>
           <p class="lede reveal">
-            Share a few details about your project. The studio reviews enquiries carefully and responds with intention.
+            Share a few details about your space. The studio responds with care.
           </p>
         </section>
 
@@ -42,11 +42,10 @@ export const contactPage: PageModule = {
                   <label for="projectType">Project Type</label>
                   <select id="projectType" name="projectType" required>
                     <option value="">Select</option>
-                    <option>Residence</option>
-                    <option>Apartment Interior</option>
-                    <option>Workplace</option>
-                    <option>Hospitality</option>
-                    <option>Commercial</option>
+                    <option>Residential Interior</option>
+                    <option>Commercial & Workspace</option>
+                    <option>Space Planning</option>
+                    <option>Furniture & Custom Design</option>
                     <option>Renovation</option>
                     <option>Other</option>
                   </select>
@@ -61,13 +60,13 @@ export const contactPage: PageModule = {
                 </div>
                 <div class="field">
                   <label for="area">Approximate Area</label>
-                  <input id="area" name="area" placeholder="e.g. 350 sq.m" />
+                  <input id="area" name="area" placeholder="e.g. 1,200 sq.ft" />
                   <div class="error" data-error="area"></div>
                 </div>
               </div>
               <div class="field">
                 <label for="message">Message</label>
-                <textarea id="message" name="message" required placeholder="Tell us about the site, programme and ambitions."></textarea>
+                <textarea id="message" name="message" required placeholder="Tell us about the space, how you live or work in it, and what you hope it can become."></textarea>
                 <div class="error" data-error="message"></div>
               </div>
               <button class="btn btn--maroon" type="submit">Send enquiry</button>
@@ -75,8 +74,10 @@ export const contactPage: PageModule = {
                 <p class="eyebrow">Received</p>
                 <p class="display display-sm">Thank you. Your enquiry has been noted.</p>
                 <p class="lede">
-                  This form validates on the client. Connect your preferred endpoint in
-                  <code>src/pages/contact.ts</code> when ready.
+                  You can also reach the studio directly at
+                  <a href="mailto:${site.email}">${site.email}</a>
+                  or
+                  <a href="${site.phoneHref}">${site.phone}</a>.
                 </p>
               </div>
             </form>
@@ -93,17 +94,6 @@ export const contactPage: PageModule = {
               <div>
                 <p class="eyebrow">Phone</p>
                 <a href="${site.phoneHref}">${site.phone}</a>
-              </div>
-              <div>
-                <p class="eyebrow">Studio</p>
-                <p>${site.location}</p>
-              </div>
-              <div>
-                <p class="eyebrow">Social</p>
-                <p class="contact-aside__social">
-                  <a href="${site.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
-                  <a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                </p>
               </div>
             </aside>
           </div>
@@ -165,6 +155,12 @@ export const contactPage: PageModule = {
       }
 
       if (!valid) return
+
+      const subject = encodeURIComponent(`Studio enquiry from ${name}`)
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPhone: ${String(data.get('phone') || '')}\nProject type: ${projectType}\nLocation: ${location}\nArea: ${String(data.get('area') || '')}\n\n${message}`,
+      )
+      window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
 
       success.classList.add('is-visible')
       form.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {

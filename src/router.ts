@@ -8,7 +8,6 @@ import { projectsPage } from './pages/projects'
 import { projectDetailPage } from './pages/projectDetail'
 import { studioPage } from './pages/studio'
 import { servicesPage } from './pages/services'
-import { journalPage, journalDetailPage } from './pages/journal'
 import { contactPage } from './pages/contact'
 import { notFoundPage } from './pages/notFound'
 
@@ -31,14 +30,10 @@ function matchRoute(pathname: string): PageModule {
   if (pathname === '/projects') return projectsPage
   if (pathname === '/studio') return studioPage
   if (pathname === '/services') return servicesPage
-  if (pathname === '/journal') return journalPage
   if (pathname === '/contact') return contactPage
 
   const projectMatch = pathname.match(/^\/projects\/([^/]+)\/?$/)
   if (projectMatch) return projectDetailPage(projectMatch[1])
-
-  const journalMatch = pathname.match(/^\/journal\/([^/]+)\/?$/)
-  if (journalMatch) return journalDetailPage(journalMatch[1])
 
   return notFoundPage
 }

@@ -8,16 +8,16 @@ import { withBase } from '../utils/base'
 const typologies = ['All', ...Array.from(new Set(projects.map((p) => p.typology)))]
 
 export const projectsPage: PageModule = {
-  title: `Projects — ${site.name}`,
-  description: 'Selected architecture, interiors and spatial design projects by NABHAA.',
+  title: `Collections — ${site.name}`,
+  description: 'Studio collections by NABHAA Design Studio — interiors composed with intent.',
   render() {
     return `
       <main id="main" class="page">
         <section class="container page-hero">
-          <p class="eyebrow reveal">Projects</p>
-          <h1 class="reveal">Selected work</h1>
+          <p class="eyebrow reveal">Studio collections</p>
+          <h1 class="reveal">Spaces that reflect individuality</h1>
           <p class="lede reveal">
-            Residences, workplaces and spatial environments shaped by light, material and place.
+            Interiors from the studio portfolio — living, rest, work and dining rooms shaped by light, material and detail.
           </p>
         </section>
 
@@ -37,7 +37,7 @@ export const projectsPage: PageModule = {
                 .join('')}
             </div>
 
-            <div class="projects-modes reveal" role="group" aria-label="View mode" style="margin:-1.5rem 0 2.5rem;display:flex;gap:1rem;">
+            <div class="projects-modes reveal" role="group" aria-label="View mode">
               <button type="button" class="chip is-active" data-mode="editorial">Editorial</button>
               <button type="button" class="chip" data-mode="grid">Grid</button>
               <button type="button" class="chip" data-mode="list">List</button>
@@ -49,11 +49,12 @@ export const projectsPage: PageModule = {
               .map(
                 (project) => `
               <a
-                class="project-entry"
+                class="project-entry${project.orientation === 'portrait' ? ' project-entry--portrait' : ''}"
                 href="${withBase(`/projects/${project.slug}`)}"
                 data-link
                 data-cursor="VIEW"
                 data-typology="${project.typology}"
+                data-orientation="${project.orientation}"
               >
                 <div class="project-entry__media">
                   <img src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />
@@ -62,8 +63,7 @@ export const projectsPage: PageModule = {
                   <h2 class="project-entry__title">${project.title}</h2>
                   <p class="project-entry__meta">
                     <span>${project.typology}</span>
-                    <span>${project.location}</span>
-                    <span>${project.year}</span>
+                    <span>${project.number}</span>
                   </p>
                 </div>
               </a>
@@ -76,7 +76,7 @@ export const projectsPage: PageModule = {
         <section class="cta-band">
           <div class="container cta-band__inner reveal">
             <p class="eyebrow">Enquiry</p>
-            <h2 class="display display-sm">Have a site or brief in mind?</h2>
+            <h2 class="display display-sm">Have a space in mind?</h2>
             <a class="btn btn--maroon" href="${withBase('/contact')}" data-link>Start a conversation</a>
           </div>
         </section>

@@ -45,10 +45,10 @@ export function updateDocumentMeta(options: {
   setMeta('meta[name="description"]', 'content', options.description)
   setMeta('meta[property="og:title"]', 'content', options.title)
   setMeta('meta[property="og:description"]', 'content', options.description)
-  setMeta('meta[property="og:url"]', 'content', `https://nabhaa.studio${options.path}`)
+  setMeta('meta[property="og:url"]', 'content', `https://nabhaadesignstudio.com${options.path}`)
   setMeta('meta[name="twitter:title"]', 'content', options.title)
   setMeta('meta[name="twitter:description"]', 'content', options.description)
-  setMeta('link[rel="canonical"]', 'href', `https://nabhaa.studio${options.path}`)
+  setMeta('link[rel="canonical"]', 'href', `https://nabhaadesignstudio.com${options.path}`)
 
   if (options.image) {
     setMeta('meta[property="og:image"]', 'content', options.image)

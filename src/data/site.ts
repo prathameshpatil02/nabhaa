@@ -2,39 +2,28 @@
  * ============================================================
  * NABHAA — Site Content (EDIT HERE)
  * ============================================================
- * Brand assets: NABHAA_COMPLETE_BRAND_ASSET_PACKAGE
- * + Desktop/nba/nabhaa_logo_vector.pdf (rasterized master)
+ * Source: NABHAA DESIGNS_COMPANY PROFILE.pdf
  */
 
 import { withBase } from '../utils/base'
 
 export const site = {
   name: 'NABHAA',
-  descriptor: 'ARCHITECTURE · INTERIORS · SPATIAL DESIGN',
-  tagline: 'Spaces for a brighter tomorrow.',
-  /** Ingenio-style weight pairing for hero */
-  heroLead: 'SPACES FOR A',
-  heroEmphasis: 'BRIGHTER TOMORROW.',
-  statement: 'Timeless spaces. Rooted in place. Guided by light.',
+  studioName: 'NABHAA Design Studio',
+  descriptor: 'INTERIOR DESIGN · SPATIAL STORYTELLING',
+  tagline: 'Thoughtful by nature. Timeless by design.',
+  statement: 'Less about filling spaces. More about defining them.',
   manifesto:
-    'NABHAA is an architecture, interiors and spatial design studio dedicated to enriching life through light, material, proportion and place.',
-  themes: ['LIGHT', 'MATERIAL', 'FORM', 'PLACE', 'CRAFT', 'TIME', 'ATMOSPHERE'],
-  stats: [
-    { label: 'Selected works', value: '06' },
-    { label: 'Cities', value: '04' },
-    { label: 'Focus', value: 'Space · Light · Material' },
-  ],
-  url: 'https://nabhaa.studio',
-  email: 'studio@nabhaa.studio',
-  phone: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
-  location: 'Pune, Maharashtra, India',
-  instagram: 'https://instagram.com/nabhaa.studio',
-  linkedin: 'https://www.linkedin.com/company/nabhaa',
+    'NABHAA Designs believes every space has a story waiting to unfold. Thoughtful planning, material exploration and a deep understanding of the people who inhabit each space shape environments that feel timeless, purposeful and personal.',
+  aboutLead: "We don't just design spaces. We give them a sense of belonging.",
+  closing: 'Designed with intent. Created to be experienced.',
+  url: 'https://nabhaadesignstudio.com',
+  email: 'nabhaastudio@gmail.com',
+  phone: '+91 89752 01571',
+  phoneHref: 'tel:+918975201571',
+  location: '',
   logo: {
-    /** Clean transparent COLOR mark for ivory / light UI */
     primary: withBase('/assets/logo/nabhaa-butterfly.png'),
-    /** Hi-res color on paper (reference only) */
     vector: withBase('/assets/logo/nabhaa-logo-from-vector.png'),
     pdf: withBase('/assets/logo/nabhaa-logo-vector.pdf'),
     svg: withBase('/assets/logo/nabhaa-butterfly.svg'),
@@ -43,7 +32,6 @@ export const site = {
     horizontal: withBase('/assets/logo/nabhaa-lockup-horizontal.png'),
     horizontalReversed: withBase('/assets/logo/nabhaa-lockup-horizontal-reversed.png'),
     symbolOnly: withBase('/assets/logo/nabhaa-symbol-only.png'),
-    /** True transparent solid mono marks for web */
     maroon: withBase('/assets/logo/nabhaa-butterfly-maroon.png'),
     white: withBase('/assets/logo/nabhaa-butterfly-white.png'),
     charcoal: withBase('/assets/logo/nabhaa-butterfly-charcoal.png'),
@@ -59,17 +47,16 @@ export const site = {
     note: 'Editorial serif for headlines; Manrope for navigation and body.',
   },
   seo: {
-    title: 'NABHAA — Architecture · Interiors · Spatial Design',
+    title: 'NABHAA — Interior Design · Spatial Storytelling',
     description:
-      'NABHAA is an architecture, interiors and spatial design studio creating thoughtful spaces shaped by light, material, proportion and place.',
+      'NABHAA Design Studio creates interiors that feel timeless, purposeful and personal. Less about filling spaces. More about defining them.',
   },
 } as const
 
 export const navLinks = [
-  { label: 'Projects', href: '/projects' },
+  { label: 'Collections', href: '/projects' },
   { label: 'Studio', href: '/studio' },
   { label: 'Services', href: '/services' },
-  { label: 'Journal', href: '/journal' },
   { label: 'Contact', href: '/contact' },
 ] as const
 

@@ -1,12 +1,5 @@
-# Project imagery
+# Collection imagery
 
-Drop real project photographs here, then update paths in `src/data/projects.ts`.
+Studio photographs live in `public/assets/images/collections/`.
 
-Suggested naming:
-
-- `01-courtyard-cover.jpg`
-- `01-courtyard-01.jpg`
-- `01-courtyard-02.jpg`
-- ...
-
-Until replaced, the site uses curated remote placeholder architecture photography.
+Update image paths in `src/data/projects.ts` when replacing or adding collections.

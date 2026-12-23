@@ -9,7 +9,7 @@ export function initLightbox(scope: ParentNode = document): () => void {
     <button class="lightbox__close" type="button" aria-label="Close">Close</button>
     <button class="lightbox__nav lightbox__prev" type="button" aria-label="Previous">Prev</button>
     <figure class="lightbox__figure">
-      <img class="lightbox__img" alt="" />
+      <img class="lightbox__img" alt="" hidden />
       <figcaption class="lightbox__caption"></figcaption>
     </figure>
     <button class="lightbox__nav lightbox__next" type="button" aria-label="Next">Next</button>
@@ -31,9 +31,13 @@ export function initLightbox(scope: ParentNode = document): () => void {
   const show = (i: number) => {
     index = (i + items.length) % items.length
     const item = items[index]
+    img.hidden = false
     img.src = item.src
     img.alt = item.alt
     caption.textContent = item.alt
+    const many = items.length > 1
+    prevBtn.hidden = !many
+    nextBtn.hidden = !many
   }
 
   const open = (i: number) => {

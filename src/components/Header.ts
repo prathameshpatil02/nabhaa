@@ -47,6 +47,7 @@ export function renderHeader(): string {
         />
         <p class="eyebrow">${site.descriptor}</p>
         <a href="mailto:${site.email}">${site.email}</a>
+        <a href="${site.phoneHref}">${site.phone}</a>
       </div>
     </div>
   `
@@ -61,7 +62,7 @@ export function initHeader(): () => void {
   menu.hidden = false
 
   const onScroll = () => {
-    header.classList.toggle('is-solid', window.scrollY > 12)
+    header.classList.toggle('is-solid', window.scrollY > 12 || menu.classList.contains('is-open'))
   }
 
   const closeMenu = () => {
@@ -69,6 +70,7 @@ export function initHeader(): () => void {
     toggle.setAttribute('aria-expanded', 'false')
     toggle.setAttribute('aria-label', 'Open menu')
     document.body.style.overflow = ''
+    onScroll()
   }
 
   const openMenu = () => {
@@ -76,6 +78,7 @@ export function initHeader(): () => void {
     toggle.setAttribute('aria-expanded', 'true')
     toggle.setAttribute('aria-label', 'Close menu')
     document.body.style.overflow = 'hidden'
+    header.classList.add('is-solid')
   }
 
   const onToggle = () => {

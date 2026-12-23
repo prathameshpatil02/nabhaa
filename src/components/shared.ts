@@ -50,10 +50,9 @@ export function renderFooter(): string {
         </div>
         <div class="site-footer__grid">
           <nav class="site-footer__links" aria-label="Footer">
-            <a href="${withBase('/projects')}" data-link>Projects</a>
+            <a href="${withBase('/projects')}" data-link>Collections</a>
             <a href="${withBase('/studio')}" data-link>Studio</a>
             <a href="${withBase('/services')}" data-link>Services</a>
-            <a href="${withBase('/journal')}" data-link>Journal</a>
             <a href="${withBase('/contact')}" data-link>Contact</a>
           </nav>
           <div class="site-footer__social">
@@ -61,14 +60,12 @@ export function renderFooter(): string {
             <a href="${site.phoneHref}">${site.phone}</a>
           </div>
           <div class="site-footer__social">
-            <a href="${site.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a><br />
-            <a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a><br />
-            <span>${site.location}</span>
+            <span>${site.descriptor}</span>
           </div>
         </div>
         <div class="site-footer__bottom">
           <span>© ${formatYear()} ${site.name}</span>
-          <span>Architecture · Interiors · Spatial Design</span>
+          <span>${site.descriptor}</span>
         </div>
       </div>
     </footer>
